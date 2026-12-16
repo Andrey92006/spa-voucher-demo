@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Кабинет мастера — Сертификаты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F1EA;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF8F4;
+      --border: #E5DCD0;
+      --border-strong: #CFC2B0;
+      --ink: #1B231E;
+      --ink-muted: #6A665E;
+      --accent: #24382E;
+      --gold: #B68D54;
+      --pending-bg: #FFF5E2;
+      --pending-ink: #8C5B12;
+      --paid-bg: #E7F5ED;
+      --paid-ink: #1F6842;
+      --used-bg: #ECEAE5;
+      --used-ink: #5A5751;
+      --danger: #B4433B;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* PIN Lock Screen */
+    .pin-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .pin-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(27, 35, 30, 0.08);
+    }
+    .pin-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    .pin-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+    }
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 0.45em;
+      font-weight: 700;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      outline: none;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+    .pin-input:focus { border-color: var(--accent); background: #fff; }
+    .pin-error {
+      color: var(--danger);
+      font-size: 12.5px;
+      min-height: 18px;
+      margin-bottom: 10px;
+    }
+
+    /* Dashboard */
+    .admin-app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+      display: none;
+    }
+    .admin-app.active { display: block; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .topbar h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 27px;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .mode-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #E9E2D4;
+      color: var(--ink-muted);
+    }
+    .mode-pill.live {
+      background: var(--paid-bg);
+      color: var(--paid-ink);
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Controls */
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Order Cards */
+    .order-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .order-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: 0 4px 14px rgba(27, 35, 30, 0.04);
+    }
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .code-tag {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+    .status-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .status-PENDING { background: var(--pending-bg); color: var(--pending-ink); }
+    .status-PAID { background: var(--paid-bg); color: var(--paid-ink); }
+    .status-USED { background: var(--used-bg); color: var(--used-ink); }
+
+    .order-body {
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .order-body .muted { color: var(--ink-muted); font-size: 12.5px; }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-success { background: #1F6842; color: #fff; }
+    .btn-outline { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--border-strong); }
+    .btn-danger-outline { background: transparent; color: var(--danger); border: 1px solid rgba(180, 67, 59, 0.35); }
+    .btn-full { width: 100%; padding: 13px 16px; font-size: 14.5px; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 23, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 20px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .close-x {
+      border: none;
+      background: var(--surface-soft);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 5px;
+    }
+    .input, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .cert-modal-canvas {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .theme-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .theme-opt {
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .theme-opt.active {
+      border-color: var(--accent);
+      background: #EEF3F0;
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.2s ease;
+      z-index: 200;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <!-- PIN LOCK -->
+  <div id="pinScreen" class="pin-screen">
+    <div class="pin-card">
+      <div class="pin-brand" id="pinBrandName"></div>
+      <p class="pin-sub">Закрытый кабинет управления сертификатами</p>
+      <input type="password" inputmode="numeric" maxlength="6" id="pinInput" class="pin-input" placeholder="••••" autocomplete="off" />
+      <div class="pin-error" id="pinError"></div>
+      <button type="button" class="btn btn-primary btn-full" id="btnPinLogin">Войти</button>
+      <p style="margin:14px 0 0; font-size:12px; color:var(--ink-muted);">
+        <a href="index.html" style="color:var(--accent);">← Вернуться на страницу заказа</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="adminApp" class="admin-app">
+    <div class="topbar">
+      <div>
+        <h1 id="adminBrandTitle">Сертификаты</h1>
+        <span class="mode-pill" id="modeBadge">Демо-режим</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="btn btn-outline" id="btnRefresh">Обновить</button>
+        <button type="button" class="btn btn-primary" id="btnOpenManual">+ Вручную</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Ожидают проверку</div>
+        <div class="stat-val" id="statPending">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Активных (оплачено)</div>
+        <div class="stat-val" id="statPaid">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Выручка</div>
+        <div class="stat-val" id="statRevenue">0</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" class="search-input" placeholder="Поиск по коду (напр. 4821) или имени..." />
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="PENDING">Ожидают проверку</button>
+      <button type="button" class="tab-btn" data-tab="PAID">Оплаченные</button>
+      <button type="button" class="tab-btn" data-tab="USED">Использованные</button>
+      <button type="button" class="tab-btn" data-tab="ALL">Все</button>
+    </div>
+
+    <div class="order-list" id="orderList"></div>
+  </div>
+
+  <!-- MODAL: CLEAN CERTIFICATE DOWNLOAD / SHARE -->
+  <div id="certModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="certModalTitle">Готовый сертификат</h2>
+        <button type="button" class="close-x" id="closeCertModal">×</button>
+      </div>
+      <div class="theme-switch">
+        <button type="button" class="theme-opt active" data-theme="dark">Для мессенджера (Тёмный)</button>
+        <button type="button" class="theme-opt" data-theme="light">Для печати А5 (Светлый)</button>
+      </div>
+      <canvas id="cleanCertCanvas" class="cert-modal-canvas" width="1400" height="840"></canvas>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-success btn-full" id="btnDownloadPng">Скачать чистый PNG без водяного знака</button>
+        <button type="button" class="btn btn-outline btn-full" id="btnSharePng" style="display:none;">Отправить сразу в Telegram / WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANUAL ISSUE -->
+  <div id="manualModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Выпустить сертификат вручную</h2>
+        <button type="button" class="close-x" id="closeManualModal">×</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--ink-muted); margin:0 0 14px;">
+        Используйте, если клиент перевёл оплату напрямую в личку без сайта — заказ сразу сохранится со статусом «ОПЛАЧЕНО».
+      </p>
+      <div class="field">
+        <label>Для кого сертификат *</label>
+        <input type="text" id="mRecipient" class="input" placeholder="Например, для Марии" />
+      </div>
+      <div class="field">
+        <label>Услуга / Номинал</label>
+        <select id="mPackage" class="select"></select>
+      </div>
+      <div class="field">
+        <label>Сумма (<span id="mCurrency"></span>)</label>
+        <input type="number" id="mAmount" class="input" />
+      </div>
+      <div class="field">
+        <label>Пожелание (необязательно)</label>
+        <input type="text" id="mNote" class="input" placeholder="С Новым годом!" />
+      </div>
+      <div class="field">
+        <label>Формат</label>
+        <select id="mFormat" class="select">
+          <option value="digital">Электронный (сразу скачать файл)</option>
+          <option value="pickup">Бумажный в конверте (самовывоз)</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="btnSaveManual">Создать и выпустить</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // НАСТРОЙКИ КАБИНЕТА (должны совпадать с index.html и Code.gs)
+    // =========================================================================
+    const CONFIG = {
+      brandEyebrow: "ПОДАРОЧНЫЙ СЕРТИФИКАТ",
+      brandName: "Atelier Body & SPA",
+      instagramHandle: "@atelier.body.spa",
+      studioAddress: "ул. Центральная, 18, каб. 4",
+      validityMonths: 3,
+      currency: "€",
+      packages: [
+        { name: "Классический релакс-массаж", price: 75 },
+        { name: "SPA-ритуал «Перезагрузка»", price: 120 },
+        { name: "Свободный номинал", price: 100 }
+      ],
+
+      // URL веб-приложения Google Apps Script (оставьте "" для Демо-режима)
+      SCRIPT_URL: "",
+
+      // ПИН-код используется в Демо-режиме. В боевом режиме ПИН проверяет сервер (Code.gs)!
+      DEMO_PIN: "1234"
+    };
+
+    const STORAGE_DEMO_DB = "voucher_demo_db_v1";
+    const SESSION_PIN_KEY = "voucher_admin_pin_session";
+
+    let currentPin = "";
+    let orders = [];
+    let activeTab = "PENDING";
+    let modalOrder = null;
+    let modalTheme = "dark";
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+    }
+
+    function formatPrice(val, cur) {
+      return `${(Number(val) || 0).toLocaleString("ru-RU")} ${cur || CONFIG.currency}`;
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d)) return String(iso);
+      return d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function calcExpiryDate(fromIso) {
+      const d = fromIso ? new Date(fromIso) : new Date();
+      d.setMonth(d.getMonth() + CONFIG.validityMonths);
+      return d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" });
+    }
+
+    // ---------- Backend API (Google Sheets OR Demo localStorage) ----------
+    async function apiCall(payload) {
+      if (CONFIG.SCRIPT_URL) {
+        const res = await fetch(CONFIG.SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ ...payload, pin: currentPin })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Ошибка сервера");
+        return data;
+      }
+
+      // Demo Mode fallback (localStorage)
+      if (currentPin !== CONFIG.DEMO_PIN) {
+        throw new Error("Неверный ПИН-код");
+      }
+
+      let db = JSON.parse(localStorage.getItem(STORAGE_DEMO_DB) || "[]");
+      if (db.length === 0 && !localStorage.getItem("voucher_demo_seeded")) {
+        // Seed 2 realistic demo orders so the master immediately sees how it looks
+        db = [
+          {
+            code: "4821",
+            recipientName: "Анны",
+            giftNote: "С наступающим Новым годом!",
+            packageName: "SPA-ритуал «Перезагрузка»",
+            amount: 120,
+            currency: CONFIG.currency,
+            format: "digital",
+            status: "PENDING",
+            createdAt: new Date(Date.now() - 15 * 60000).toISOString()
+          },
+          {
+            code: "3194",
+            recipientName: "Елены",
+            giftNote: "",
+            packageName: "Классический релакс-массаж",
+            amount: 75,
+            currency: CONFIG.currency,
+            format: "pickup",
+            status: "PAID",
+            createdAt: new Date(Date.now() - 3 * 3600000).toISOString(),
+            paidAt: new Date(Date.now() - 2 * 3600000).toISOString()
+          }
+        ];
+        localStorage.setItem(STORAGE_DEMO_DB, JSON.stringify(db));
+        localStorage.setItem("voucher_demo_seeded", "1");
+      }
+
+      if (payload.action === "getOrders") {
+        return { ok: true, orders: db };
+      }
+      if (payload.action === "updateStatus") {
+        const idx = db.findIndex((o) => String(o.code) === String(payload.code));
+        if (idx >= 0) {
+          if (payload.status === "DELETED") {
+            db.splice(idx, 1);
+          } else {
+            db[idx].status = payload.status;
+            if (payload.status === "PAID") db[idx].paidAt = new Date().toISOString();
+            if (payload.status === "USED") db[idx].usedAt = new Date().toISOString();
+          }
+          localStorage.setItem(STORAGE_DEMO_DB, JSON.stringify(db));
+        }
+        return { ok: true, orders: db };
+      }
+      if (payload.action === "manualCreate") {
+        const newOrder = {
+          ...payload.order,
+          status: "PAID",
+          createdAt: new Date().toISOString(),
+          paidAt: new Date().toISOString()
+        };
+        db.unshift(newOrder);
+        localStorage.setItem(STORAGE_DEMO_DB, JSON.stringify(db));
+        return { ok: true, order: newOrder, orders: db };
+      }
+      return { ok: true };
+    }
+
+    // ---------- Login ----------
+    async function attemptLogin(pin) {
+      $("pinError").textContent = "";
+      currentPin = pin.trim();
+      if (!currentPin) {
+        $("pinError").textContent = "Введите ПИН-код";
+        return;
+      }
+      $("btnPinLogin").disabled = true;
+      $("btnPinLogin").textContent = "Проверяем...";
+      try {
+        const data = await apiCall({ action: "getOrders" });
+        orders = data.orders || [];
+        sessionStorage.setItem(SESSION_PIN_KEY, currentPin);
+        $("pinScreen").style.display = "none";
+        $("adminApp").classList.add("active");
+        renderDashboard();
+      } catch (err) {
+        $("pinError").textContent = err.message || "Неверный ПИН-код";
+        sessionStorage.removeItem(SESSION_PIN_KEY);
+      } finally {
+        $("btnPinLogin").disabled = false;
+        $("btnPinLogin").textContent = "Войти";
+      }
+    }
+
+    async function refreshOrders() {
+      $("btnRefresh").textContent = "...";
+      try {
+        const data = await apiCall({ action: "getOrders" });
+        orders = data.orders || [];
+        renderDashboard();
+        showToast("Список обновлён");
+      } catch (err) {
+        showToast(err.message || "Ошибка обновления");
+      } finally {
+        $("btnRefresh").textContent = "Обновить";
+      }
+    }
+
+    // ---------- Dashboard Rendering ----------
+    function renderDashboard() {
+      const pending = orders.filter((o) => o.status === "PENDING");
+      const paid = orders.filter((o) => o.status === "PAID");
+      const revenue = orders
+        .filter((o) => o.status === "PAID" || o.status === "USED")
+        .reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
+
+      $("statPending").textContent = pending.length;
+      $("statPaid").textContent = paid.length;
+      $("statRevenue").textContent = formatPrice(revenue);
+
+      const q = $("searchInput").value.trim().toLowerCase();
+      let filtered = orders;
+
+      if (q) {
+        // When searching by code/name, search across ALL statuses so master can verify any guest immediately
+        filtered = orders.filter((o) =>
+          String(o.code).toLowerCase().includes(q) ||
+          String(o.recipientName || "").toLowerCase().includes(q) ||
+          String(o.packageName || "").toLowerCase().includes(q)
+        );
+      } else if (activeTab !== "ALL") {
+        filtered = orders.filter((o) => o.status === activeTab);
+      }
+
+      const list = $("orderList");
+      list.innerHTML = "";
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">${q ? "По этому коду или имени сертификатов не найдено." : "В этом разделе пока пусто."}</div>`;
+        return;
+      }
+
+      const statusLabels = {
+        PENDING: "Ожидает оплату",
+        PAID: "Оплачен • Действует",
+        USED: "Использован"
+      };
+
+      filtered.forEach((o) => {
+        const card = document.createElement("div");
+        card.className = "order-card";
+        const isPickup = o.format === "pickup";
+        const formatText = isPickup ? "Бумажный в конверте (самовывоз)" : "Электронный файл";
+
+        card.innerHTML = `
+          <div class="order-head">
+            <span class="code-tag">#${o.code}</span>
+            <span class="status-badge status-${o.status}">${statusLabels[o.status] || o.status}</span>
+          </div>
+          <div class="order-body">
+            <div><strong>${o.packageName}</strong> — <strong>${formatPrice(o.amount, o.currency)}</strong></div>
+            <div>Для кого: <strong>${o.recipientName}</strong>${o.giftNote ? ` · «${o.giftNote}»` : ""}</div>
+            <div class="muted">Формат: ${formatText} · Создан: ${formatDate(o.createdAt)}</div>
+            ${o.paidAt ? `<div class="muted">Оплачен: ${formatDate(o.paidAt)}</div>` : ""}
+            ${o.usedAt ? `<div class="muted">Погашен: ${formatDate(o.usedAt)}</div>` : ""}
+          </div>
+          <div class="card-actions"></div>
+        `;
+
+        const actions = card.querySelector(".card-actions");
+
+        if (o.status === "PENDING") {
+          const btnConfirm = document.createElement("button");
+          btnConfirm.className = "btn btn-success";
+          btnConfirm.textContent = isPickup ? "Подтвердить оплату (конверт)" : "Подтвердить и скачать файл";
+          btnConfirm.addEventListener("click", async () => {
+            btnConfirm.disabled = true;
+            try {
+              const res = await apiCall({ action: "updateStatus", code: o.code, status: "PAID" });
+              orders = res.orders || orders;
+              renderDashboard();
+              const updated = orders.find((x) => String(x.code) === String(o.code)) || { ...o, status: "PAID", paidAt: new Date().toISOString() };
+              if (isPickup) {
+                showToast(`Оплата #${o.code} подтверждена! Впишите код на бланк.`);
+              } else {
+                openCertModal(updated);
+              }
+            } catch (err) {
+              showToast(err.message);
+            }
+          });
+          actions.appendChild(btnConfirm);
+
+          const btnDel = document.createElement("button");
+          btnDel.className = "btn btn-danger-outline";
+          btnDel.textContent = "Удалить";
+          btnDel.addEventListener("click", async () => {
+            if (!confirm(`Удалить неоплаченную заявку #${o.code}?`)) return;
+            const res = await apiCall({ action: "updateStatus", code: o.code, status: "DELETED" });
+            orders = res.orders || orders;
+            renderDashboard();
+            showToast("Заявка удалена");
+          });
+          actions.appendChild(btnDel);
+        }
+
+        if (o.status === "PAID") {
+          const btnCert = document.createElement("button");
+          btnCert.className = "btn btn-outline";
+          btnCert.textContent = "Скачать сертификат";
+          btnCert.addEventListener("click", () => openCertModal(o));
+          actions.appendChild(btnCert);
+
+          if (isPickup) {
+            const btnCopyMsg = document.createElement("button");
+            btnCopyMsg.className = "btn btn-outline";
+            btnCopyMsg.textContent = "Текст «готов к выдаче»";
+            btnCopyMsg.addEventListener("click", async () => {
+              const txt = `Оплату получили! Ваш подарочный сертификат #${o.code} для ${o.recipientName} оформлен в конверт и ждёт вас по адресу: ${CONFIG.studioAddress}.`;
+              try { await navigator.clipboard.writeText(txt); } catch {}
+              showToast("Ответ скопирован — вставьте в чат");
+            });
+            actions.appendChild(btnCopyMsg);
+          }
+
+          const btnRedeem = document.createElement("button");
+          btnRedeem.className = "btn btn-primary";
+          btnRedeem.textContent = "Погасить (визит состоялся)";
+          btnRedeem.addEventListener("click", async () => {
+            if (!confirm(`Погасить сертификат #${o.code} (${o.recipientName})? Повторно использовать его будет нельзя.`)) return;
+            const res = await apiCall({ action: "updateStatus", code: o.code, status: "USED" });
+            orders = res.orders || orders;
+            renderDashboard();
+            showToast(`Сертификат #${o.code} погашен`);
+          });
+          actions.appendChild(btnRedeem);
+        }
+
+        if (o.status === "USED") {
+          const btnCert = document.createElement("button");
+          btnCert.className = "btn btn-outline";
+          btnCert.textContent = "Посмотреть макет";
+          btnCert.addEventListener("click", () => openCertModal(o));
+          actions.appendChild(btnCert);
+        }
+
+        list.appendChild(card);
+      });
+    }
+
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // ---------- Clean Watermark-Free Certificate Generator ----------
+    function renderCleanCertificate(order, theme = "dark") {
+      const canvas = $("cleanCertCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const isLight = theme === "light";
+
+      // Background
+      if (isLight) {
+        ctx.fillStyle = "#FAF7F2";
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, "#1D2A23");
+        grad.addColorStop(0.55, "#15201A");
+        grad.addColorStop(1, "#223229");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        const glow = ctx.createRadialGradient(W * 0.84, H * 0.16, 20, W * 0.84, H * 0.16, 520);
+        glow.addColorStop(0, "rgba(212, 181, 130, 0.18)");
+        glow.addColorStop(1, "rgba(212, 181, 130, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      const gold = isLight ? "#A2793E" : "#D4B582";
+      const mainInk = isLight ? "#1B231E" : "#F7F3EC";
+      const softInk = isLight ? "#5D5952" : "rgba(247, 243, 236, 0.72)";
+
+      // Double frame
+      ctx.strokeStyle = isLight ? "rgba(162, 121, 62, 0.75)" : "rgba(212, 181, 130, 0.78)";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      ctx.strokeStyle = isLight ? "rgba(162, 121, 62, 0.3)" : "rgba(212, 181, 130, 0.3)";
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(56, 56, W - 112, H - 112);
+
+      // Corner dots
+      ctx.fillStyle = gold;
+      [[56, 56], [W - 56, 56], [56, H - 56], [W - 56, H - 56]].forEach(([x, y]) => {
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = gold;
+      ctx.font = "700 22px Manrope, sans-serif";
+      ctx.fillText(CONFIG.brandEyebrow.toUpperCase(), W / 2, 132);
+
+      ctx.fillStyle = mainInk;
+      ctx.font = "600 72px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText(CONFIG.brandName, W / 2, 212);
+
+      ctx.strokeStyle = isLight ? "rgba(162, 121, 62, 0.45)" : "rgba(212, 181, 130, 0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 110, 246);
+      ctx.lineTo(W / 2 + 110, 246);
+      ctx.stroke();
+
+      ctx.fillStyle = softInk;
+      ctx.font = "600 21px Manrope, sans-serif";
+      ctx.fillText("ДЛЯ КОГО", W / 2, 306);
+
+      ctx.fillStyle = mainInk;
+      ctx.font = "italic 600 68px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText(order.recipientName || "Вас", W / 2, 378);
+
+      // Package card
+      const boxW = 940, boxH = 152, boxX = (W - boxW) / 2, boxY = 424;
+      ctx.fillStyle = isLight ? "#F2ECE1" : "rgba(212, 181, 130, 0.12)";
+      ctx.strokeStyle = isLight ? "rgba(162, 121, 62, 0.35)" : "rgba(212, 181, 130, 0.4)";
+      ctx.lineWidth = 1.5;
+      drawRoundRect(ctx, boxX, boxY, boxW, boxH, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = mainInk;
+      ctx.font = "600 33px Manrope, sans-serif";
+      ctx.fillText(order.packageName, W / 2, boxY + 58);
+
+      ctx.fillStyle = isLight ? "#24382E" : "#E6CA99";
+      ctx.font = "700 46px Manrope, sans-serif";
+      ctx.fillText(formatPrice(order.amount, order.currency), W / 2, boxY + 120);
+
+      if (order.giftNote) {
+        ctx.fillStyle = softInk;
+        ctx.font = "italic 500 32px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillText(`«${order.giftNote}»`, W / 2, 634);
+      }
+
+      // Footer with REAL unique code & valid-until date
+      const validUntil = calcExpiryDate(order.paidAt || order.createdAt);
+      ctx.textAlign = "left";
+      ctx.fillStyle = softInk;
+      ctx.font = "500 21px Manrope, sans-serif";
+      ctx.fillText(`Действует до ${validUntil}  •  Запись: ${CONFIG.instagramHandle}`, 96, H - 94);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = gold;
+      ctx.font = "700 24px Manrope, sans-serif";
+      ctx.fillText(`КОД #${order.code}`, W - 96, H - 94);
+    }
+
+    function openCertModal(order) {
+      modalOrder = order;
+      $("certModalTitle").textContent = `Сертификат #${order.code} — ${order.recipientName}`;
+      renderCleanCertificate(order, modalTheme);
+      $("btnSharePng").style.display = (navigator.canShare && navigator.share) ? "inline-flex" : "none";
+      $("certModal").classList.add("show");
+    }
+
+    document.querySelectorAll(".theme-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modalTheme = btn.dataset.theme;
+        document.querySelectorAll(".theme-opt").forEach((b) => b.classList.toggle("active", b === btn));
+        if (modalOrder) renderCleanCertificate(modalOrder, modalTheme);
+      });
+    });
+
+    $("btnDownloadPng").addEventListener("click", () => {
+      if (!modalOrder) return;
+      const link = document.createElement("a");
+      link.download = `certificate-${modalOrder.code}-${modalTheme}.png`;
+      link.href = $("cleanCertCanvas").toDataURL("image/png");
+      link.click();
+      showToast("Сертификат сохранён");
+    });
+
+    $("btnSharePng").addEventListener("click", async () => {
+      if (!modalOrder) return;
+      $("cleanCertCanvas").toBlob(async (blob) => {
+        if (!blob) return;
+        const file = new File([blob], `certificate-${modalOrder.code}.png`, { type: "image/png" });
+        try {
+          await navigator.share({
+            files: [file],
+            title: `Подарочный сертификат #${modalOrder.code}`,
+            text: `Ваш подарочный сертификат #${modalOrder.code} готов!`
+          });
+        } catch {}
+      }, "image/png");
+    });
+
+    $("closeCertModal").addEventListener("click", () => $("certModal").classList.remove("show"));
+
+    // ---------- Manual Issue Modal ----------
+    function populateManualPackages() {
+      const sel = $("mPackage");
+      sel.innerHTML = "";
+      CONFIG.packages.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${p.name} (${formatPrice(p.price)})`;
+        sel.appendChild(opt);
+      });
+      $("mAmount").value = CONFIG.packages[0]?.price || 100;
+      $("mCurrency").textContent = CONFIG.currency;
+    }
+
+    $("mPackage").addEventListener("change", (e) => {
+      const p = CONFIG.packages[Number(e.target.value)];
+      if (p) $("mAmount").value = p.price;
+    });
+
+    $("btnOpenManual").addEventListener("click", () => {
+      $("mRecipient").value = "";
+      $("mNote").value = "";
+      $("manualModal").classList.add("show");
+    });
+    $("closeManualModal").addEventListener("click", () => $("manualModal").classList.remove("show"));
+
+    $("btnSaveManual").addEventListener("click", async () => {
+      const recipientName = $("mRecipient").value.trim();
+      if (!recipientName) {
+        showToast("Введите имя получателя");
+        return;
+      }
+      const p = CONFIG.packages[Number($("mPackage").value)] || CONFIG.packages[0];
+      const amount = Number($("mAmount").value) || p.price;
+      const code = String(Math.floor(1000 + Math.random() * 9000));
+      const format = $("mFormat").value;
+
+      const order = {
+        code,
+        recipientName,
+        giftNote: $("mNote").value.trim(),
+        packageName: p.name,
+        amount,
+        currency: CONFIG.currency,
+        format
+      };
+
+      $("btnSaveManual").disabled = true;
+      try {
+        const res = await apiCall({ action: "manualCreate", order });
+        orders = res.orders || orders;
+        $("manualModal").classList.remove("show");
+        activeTab = "PAID";
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === "PAID"));
+        renderDashboard();
+        showToast(`Сертификат #${code} создан`);
+        if (format === "digital") {
+          openCertModal(res.order || { ...order, status: "PAID", paidAt: new Date().toISOString() });
+        }
+      } catch (err) {
+        showToast(err.message);
+      } finally {
+        $("btnSaveManual").disabled = false;
+      }
+    });
+
+    // ---------- Events & Boot ----------
+    $("btnPinLogin").addEventListener("click", () => attemptLogin($("pinInput").value));
+    $("pinInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") attemptLogin($("pinInput").value);
+    });
+    $("btnRefresh").addEventListener("click", refreshOrders);
+    $("searchInput").addEventListener("input", renderDashboard);
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderDashboard();
+      });
+    });
+
+    // Init UI
+    $("pinBrandName").textContent = CONFIG.brandName;
+    $("adminBrandTitle").textContent = CONFIG.brandName;
+    if (CONFIG.SCRIPT_URL) {
+      $("modeBadge").textContent = "Подключено к Google Таблице";
+      $("modeBadge").classList.add("live");
+    } else {
+      $("modeBadge").textContent = `Демо-режим (ПИН: ${CONFIG.DEMO_PIN})`;
+    }
+    populateManualPackages();
+
+    const savedSessionPin = sessionStorage.getItem(SESSION_PIN_KEY);
+    if (savedSessionPin) {
+      attemptLogin(savedSessionPin);
+    }
+  </script>
+</body>
+</html>

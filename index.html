@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Подарочный сертификат — Atelier Body &amp; SPA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F2EB;
+      --surface: #FFFFFF;
+      --surface-soft: #FAF8F4;
+      --border: #E6DDD0;
+      --border-strong: #D4C5B0;
+      --ink: #1C231F;
+      --ink-muted: #6A665E;
+      --accent: #24382E;
+      --accent-hover: #192921;
+      --gold: #B68D54;
+      --gold-soft: #F3EAD9;
+      --danger: #B4433B;
+      --success: #2A6F4E;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(28, 35, 31, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Header */
+    .brand-header {
+      text-align: center;
+      padding: 8px 0 18px;
+    }
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0 auto 14px;
+      max-width: 340px;
+    }
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .trust-pill {
+      font-size: 11.5px;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-weight: 500;
+    }
+
+    /* Live Certificate Preview */
+    .preview-wrap {
+      margin: 14px 0 20px;
+      position: relative;
+    }
+    .preview-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+    .preview-badge {
+      font-size: 11px;
+      background: var(--gold-soft);
+      color: #825E2C;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .canvas-shell {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(24, 34, 28, 0.16);
+      background: #1C2620;
+      border: 1px solid rgba(182, 141, 84, 0.35);
+      line-height: 0;
+    }
+    canvas#certPreview {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* Package selector */
+    .pack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pack-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s, transform 0.12s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .pack-item:active { transform: scale(0.99); }
+    .pack-item.active {
+      border-color: var(--accent);
+      background: #F1F5F2;
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .pack-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pack-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--gold);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .pack-desc {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .pack-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .custom-amount-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      display: none;
+    }
+    .custom-amount-box.show { display: block; }
+    .quick-amounts {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .quick-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quick-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Inputs */
+    .field { margin-bottom: 13px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .input:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .field-error {
+      font-size: 12px;
+      color: var(--danger);
+      margin-top: 5px;
+      display: none;
+    }
+    .field-error.show { display: block; }
+
+    /* Format segmented toggle */
+    .format-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .format-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 13px;
+      padding: 12px 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s;
+    }
+    .format-btn.active {
+      border-color: var(--accent);
+      background: #F1F5F2;
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .format-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .format-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+    .pickup-note {
+      margin-top: 10px;
+      padding: 11px 12px;
+      background: var(--gold-soft);
+      border-radius: 11px;
+      font-size: 12.5px;
+      color: #5C4321;
+      display: none;
+    }
+    .pickup-note.show { display: block; }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s, background 0.18s, opacity 0.18s;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(36, 56, 46, 0.22);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-tg {
+      background: #229ED9;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(34, 158, 217, 0.25);
+    }
+    .btn-wa {
+      background: #25A55A;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(37, 165, 90, 0.22);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Payment Screen */
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.22s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .recovery-banner {
+      background: #EAF4EE;
+      border: 1px solid #B7DEC5;
+      color: #1F5137;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .recovery-banner.show { display: block; }
+
+    .order-summary {
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .order-code-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(212, 181, 130, 0.45);
+      color: #F2DFBD;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .order-amount {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .order-meta {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .pay-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 9px;
+    }
+    .pay-row:last-of-type { margin-bottom: 0; }
+    .pay-key {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .pay-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--accent);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .copy-btn.copied {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .comment-tip {
+      margin-top: 12px;
+      padding: 11px 13px;
+      background: var(--gold-soft);
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: #5C4321;
+    }
+
+    .mini-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+    .restore-link {
+      display: none;
+      text-align: center;
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--accent);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      width: 100%;
+      font-family: inherit;
+    }
+    .restore-link.show { display: block; }
+
+    /* Demo footer bar */
+    .demo-bar {
+      margin-top: 22px;
+      padding: 12px 14px;
+      background: rgba(36, 56, 46, 0.06);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+    .demo-bar a {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.22s ease;
+      z-index: 999;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="brand-header">
+      <div class="brand-eyebrow" id="uiEyebrow"></div>
+      <h1 class="brand-title" id="uiBrandName"></h1>
+      <p class="brand-sub" id="uiSubtitle"></p>
+      <div class="trust-row">
+        <span class="trust-pill">Готов за 5 минут</span>
+        <span class="trust-pill" id="uiValidityPill">Действует 3 месяца</span>
+        <span class="trust-pill">Оплата 24/7</span>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: CONSTRUCTOR -->
+    <main id="screenBuilder" class="screen active">
+      <div class="preview-wrap">
+        <div class="preview-label">
+          <span>Живой предпросмотр сертификата</span>
+          <span class="preview-badge">Водяной знак снимется после оплаты</span>
+        </div>
+        <div class="canvas-shell">
+          <canvas id="certPreview" width="1200" height="720"></canvas>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <h2 class="step-title">Выберите подарок</h2>
+        </div>
+        <div class="pack-list" id="packList"></div>
+
+        <div class="custom-amount-box" id="customAmountBox">
+          <div class="quick-amounts" id="quickAmounts"></div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="customAmountInput">Или введите свою сумму (<span id="uiCurrencyLabel"></span>)</label>
+            <input type="number" id="customAmountInput" class="input" min="20" step="5" placeholder="Например, 100" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <h2 class="step-title">Персонализация и формат</h2>
+        </div>
+
+        <div class="field">
+          <label for="recipientName">Для кого сертификат? *</label>
+          <input type="text" id="recipientName" class="input" maxlength="40" placeholder="Например, для Анны" />
+          <div class="field-error" id="nameError">Пожалуйста, введите имя получателя</div>
+        </div>
+
+        <div class="field">
+          <label for="giftNote">Короткое пожелание (необязательно)</label>
+          <input type="text" id="giftNote" class="input" maxlength="60" placeholder="Например, с наступающим Новым годом!" />
+        </div>
+
+        <div class="field">
+          <label>Как удобнее получить?</label>
+          <div class="format-grid">
+            <button type="button" class="format-btn active" data-format="digital">
+              <div class="format-title">Электронный</div>
+              <div class="format-sub">Именной файл в мессенджер за 5 мин</div>
+            </button>
+            <button type="button" class="format-btn" data-format="pickup">
+              <div class="format-title">В конверте</div>
+              <div class="format-sub">Забрать печатный в кабинете</div>
+            </button>
+          </div>
+          <div class="pickup-note" id="pickupNote"></div>
+        </div>
+      </section>
+
+      <button type="button" class="btn btn-primary" id="btnToPayment">
+        Перейти к оплате · <span id="btnAmountLabel"></span>
+      </button>
+
+      <button type="button" class="restore-link" id="btnRestoreFromBuilder">
+        Уже перевели оплату, но страница обновилась? Вернуться к заказу
+      </button>
+    </main>
+
+    <!-- SCREEN 2: PAYMENT 24/7 -->
+    <section id="screenPayment" class="screen">
+      <div class="recovery-banner" id="recoveryBanner"></div>
+
+      <div class="order-summary">
+        <div class="order-top">
+          <span style="font-size:13px; opacity:.85;">Ваш заказ сформирован</span>
+          <span class="order-code-pill" id="payCodeBadge">#0000</span>
+        </div>
+        <div class="order-amount" id="payAmountText"></div>
+        <div class="order-meta" id="paySummaryMeta"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <h2 class="step-title">Переведите сумму по реквизитам</h2>
+        </div>
+
+        <div id="paymentMethodsList"></div>
+
+        <div class="comment-tip">
+          Укажите в комментарии к переводу код <strong id="commentCodeText"></strong> — так мы найдём ваш платёж, даже если вкладка браузера закроется.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <h2 class="step-title">Отправьте чек, чтобы получить сертификат</h2>
+        </div>
+        <p style="font-size:13px; color:var(--ink-muted); margin:0 0 14px;" id="afterPayHint"></p>
+
+        <div class="btn-stack" id="messengerButtons"></div>
+
+        <p class="mini-note">Текст заказа подставится в чат автоматически — вам останется только прикрепить чек.</p>
+      </div>
+
+      <div class="btn-stack">
+        <button type="button" class="btn btn-ghost" id="btnEditOrder">
+          ← Изменить параметры сертификата
+        </button>
+        <button type="button" class="restore-link show" id="btnNewOrder" style="margin-top:2px;">
+          Оформить ещё один новый сертификат
+        </button>
+      </div>
+    </section>
+
+    <div class="demo-bar" id="demoBar" style="display:none;">
+      <strong>Демо-режим</strong> (Google Таблица ещё не подключена — заказы сохраняются в памяти этого браузера).<br />
+      <a href="admin.html">Открыть панель мастера (/admin) →</a> (ПИН: <span id="demoPinHint"></span>)
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // НАСТРОЙКИ СТУДИИ / МАСТЕРА — меняйте данные под клиента только здесь
+    // =========================================================================
+    const CONFIG = {
+      brandEyebrow: "ПОДАРОЧНЫЙ СЕРТИФИКАТ",
+      brandName: "Atelier Body & SPA",
+      subtitle: "Подарите время на восстановление и заботу о себе — оформление занимает 1 минуту",
+      masterSignature: "Студия массажа и ухода · Анна Соколова",
+      instagramHandle: "@atelier.body.spa",
+      validityMonths: 3,
+      currency: "€", // Можно поменять на "₽", "$", "PLN" и т.д.
+
+      // Готовые пакеты (можно менять названия, описания и цены)
+      packages: [
+        {
+          id: "relax",
+          name: "Классический релакс-массаж",
+          desc: "60 минут · снятие напряжения в спине и шее",
+          price: 75,
+          badge: ""
+        },
+        {
+          id: "spa-reset",
+          name: "SPA-ритуал «Перезагрузка»",
+          desc: "90 минут · массаж всего тела + уход за лицом",
+          price: 120,
+          badge: "Хит подарков"
+        },
+        {
+          id: "custom",
+          name: "Свободный номинал",
+          desc: "Получатель сам выберет любые процедуры на эту сумму",
+          price: 100,
+          isCustom: true,
+          minAmount: 40,
+          quickAmounts: [50, 80, 100, 150]
+        }
+      ],
+
+      // Адрес для самовывоза печатного сертификата в конверте
+      pickupAddress: "ул. Центральная, 18, кабинет 4 (ежедневно 10:00–20:00, забрать можно в день оплаты)",
+
+      // Реквизиты для оплаты 24/7 (укажите любые удобные: IBAN, Revolut, СБП, номер карты)
+      paymentDetails: [
+        { label: "IBAN / Перевод в банк", value: "ES91 2100 0418 4502 0005 1332", copyable: true },
+        { label: "Получатель", value: "Anna Sokolova", copyable: true },
+        { label: "Альтернатива: Revolut / Bizum", value: "+34 600 123 456", copyable: true }
+      ],
+
+      // Контакты мастера (оставьте пустым "" тот мессенджер, который не используете)
+      telegramUsername: "your_telegram_username", // без символа @
+      whatsappPhone: "34600123456",               // только цифры, с кодом страны
+
+      // URL веб-приложения Google Apps Script (оставьте "" для работы в Демо-режиме!)
+      SCRIPT_URL: "",
+
+      // Показывать ли нижнюю плашку с переходом в /admin в демо-режиме
+      SHOW_DEMO_BADGE: true,
+      DEMO_PIN_HINT: "1234"
+    };
+
+    // =========================================================================
+    // ЛОГИКА ПРИЛОЖЕНИЯ (обычно менять не требуется)
+    // =========================================================================
+    const STORAGE_ACTIVE_ORDER = "voucher_active_order_v1";
+    const STORAGE_DEMO_DB = "voucher_demo_db_v1";
+    const ACTIVE_ORDER_TTL_MS = 4 * 60 * 60 * 1000; // 4 часа
+
+    let state = {
+      selectedPackId: CONFIG.packages[1]?.id || CONFIG.packages[0].id,
+      customAmount: 100,
+      recipientName: "",
+      giftNote: "",
+      format: "digital", // "digital" | "pickup"
+      activeOrder: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatPrice(val) {
+      const n = Number(val) || 0;
+      return `${n.toLocaleString("ru-RU")} ${CONFIG.currency}`;
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function getCurrentPackage() {
+      return CONFIG.packages.find((p) => p.id === state.selectedPackId) || CONFIG.packages[0];
+    }
+
+    function getCurrentAmount() {
+      const pack = getCurrentPackage();
+      if (pack.isCustom) {
+        return Math.max(pack.minAmount || 10, Number(state.customAmount) || pack.price);
+      }
+      return pack.price;
+    }
+
+    function generateOrderCode() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // ---------- Canvas Certificate Preview (with diagonal watermark) ----------
+    function renderPreviewCanvas() {
+      const canvas = $("certPreview");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const pack = getCurrentPackage();
+      const amountText = formatPrice(getCurrentAmount());
+      const recipient = state.recipientName.trim() || "Анны";
+      const note = state.giftNote.trim();
+
+      // Rich emerald-charcoal background gradient
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, "#1E2B24");
+      grad.addColorStop(0.55, "#17221C");
+      grad.addColorStop(1, "#23332A");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle warm glow
+      const glow = ctx.createRadialGradient(W * 0.82, H * 0.18, 20, W * 0.82, H * 0.18, 460);
+      glow.addColorStop(0, "rgba(212, 181, 130, 0.16)");
+      glow.addColorStop(1, "rgba(212, 181, 130, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Double champagne-gold frame
+      ctx.strokeStyle = "rgba(212, 181, 130, 0.72)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(34, 34, W - 68, H - 68);
+
+      ctx.strokeStyle = "rgba(212, 181, 130, 0.28)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(46, 46, W - 92, H - 92);
+
+      // Corner ornaments
+      const corners = [[46, 46], [W - 46, 46], [46, H - 46], [W - 46, H - 46]];
+      ctx.fillStyle = "#D4B582";
+      corners.forEach(([cx, cy]) => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Top eyebrow
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#D4B582";
+      ctx.font = "600 20px Manrope, sans-serif";
+      ctx.fillText(CONFIG.brandEyebrow.toUpperCase(), W / 2, 114);
+
+      // Brand Name
+      ctx.fillStyle = "#F7F3EC";
+      ctx.font = "600 60px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText(CONFIG.brandName, W / 2, 182);
+
+      // Divider line
+      ctx.strokeStyle = "rgba(212, 181, 130, 0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 90, 212);
+      ctx.lineTo(W / 2 + 90, 212);
+      ctx.stroke();
+
+      // Recipient
+      ctx.fillStyle = "rgba(247, 243, 236, 0.68)";
+      ctx.font = "500 20px Manrope, sans-serif";
+      ctx.fillText("ДЛЯ КОГО", W / 2, 266);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "italic 600 56px 'Cormorant Garamond', Georgia, serif";
+      ctx.fillText(recipient, W / 2, 326);
+
+      // Package & Price box
+      ctx.fillStyle = "rgba(212, 181, 130, 0.11)";
+      ctx.strokeStyle = "rgba(212, 181, 130, 0.35)";
+      ctx.lineWidth = 1;
+      const boxW = 820, boxH = 132, boxX = (W - boxW) / 2, boxY = 368;
+      drawRoundRect(ctx, boxX, boxY, boxW, boxH, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#F7F3EC";
+      ctx.font = "600 28px Manrope, sans-serif";
+      ctx.fillText(pack.name, W / 2, boxY + 52);
+
+      ctx.fillStyle = "#E4C796";
+      ctx.font = "700 38px Manrope, sans-serif";
+      ctx.fillText(amountText, W / 2, boxY + 104);
+
+      // Optional wish note
+      if (note) {
+        ctx.fillStyle = "rgba(247, 243, 236, 0.82)";
+        ctx.font = "italic 500 26px 'Cormorant Garamond', Georgia, serif";
+        ctx.fillText(`«${note}»`, W / 2, 548);
+      }
+
+      // Footer metadata
+      ctx.fillStyle = "rgba(247, 243, 236, 0.62)";
+      ctx.font = "500 18px Manrope, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`Действует ${CONFIG.validityMonths} мес.  •  ${CONFIG.instagramHandle}`, 82, H - 78);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#D4B582";
+      ctx.font = "700 19px Manrope, sans-serif";
+      ctx.fillText("КОД ПОСЛЕ ОПЛАТЫ", W - 82, H - 78);
+
+      // Large protective diagonal watermark (impossible to crop out)
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.rotate(-22 * Math.PI / 180);
+      ctx.textAlign = "center";
+      ctx.font = "700 54px Manrope, sans-serif";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+      for (let y = -300; y <= 300; y += 150) {
+        ctx.fillText("ОБРАЗЕЦ  •  НЕ ОПЛАЧЕНО  •  ОБРАЗЕЦ", 0, y);
+      }
+      ctx.restore();
+    }
+
+    // ---------- UI Rendering ----------
+    function initStaticUI() {
+      document.title = `Подарочный сертификат — ${CONFIG.brandName}`;
+      $("uiEyebrow").textContent = CONFIG.brandEyebrow;
+      $("uiBrandName").textContent = CONFIG.brandName;
+      $("uiSubtitle").textContent = CONFIG.subtitle;
+      $("uiValidityPill").textContent = `Действует ${CONFIG.validityMonths} мес.`;
+      $("uiCurrencyLabel").textContent = CONFIG.currency;
+      $("pickupNote").innerHTML = `<strong>Самовывоз конверта:</strong> ${CONFIG.pickupAddress}`;
+
+      if (!CONFIG.SCRIPT_URL && CONFIG.SHOW_DEMO_BADGE) {
+        $("demoBar").style.display = "block";
+        $("demoPinHint").textContent = CONFIG.DEMO_PIN_HINT;
+      }
+
+      renderPackages();
+      renderPaymentDetails();
+      updateButtonAmount();
+    }
+
+    function renderPackages() {
+      const list = $("packList");
+      list.innerHTML = "";
+      CONFIG.packages.forEach((pack) => {
+        const isActive = pack.id === state.selectedPackId;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pack-item${isActive ? " active" : ""}`;
+        btn.innerHTML = `
+          <div>
+            <div class="pack-name">
+              <span>${pack.name}</span>
+              ${pack.badge ? `<span class="pack-tag">${pack.badge}</span>` : ""}
+            </div>
+            <div class="pack-desc">${pack.desc}</div>
+          </div>
+          <div class="pack-price">${pack.isCustom ? `от ${formatPrice(pack.minAmount)}` : formatPrice(pack.price)}</div>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedPackId = pack.id;
+          renderPackages();
+          updateCustomBox();
+          updateButtonAmount();
+          renderPreviewCanvas();
+        });
+        list.appendChild(btn);
+      });
+      updateCustomBox();
+    }
+
+    function updateCustomBox() {
+      const pack = getCurrentPackage();
+      const box = $("customAmountBox");
+      if (pack.isCustom) {
+        box.classList.add("show");
+        const quickWrap = $("quickAmounts");
+        quickWrap.innerHTML = "";
+        (pack.quickAmounts || [50, 100, 150]).forEach((amt) => {
+          const qb = document.createElement("button");
+          qb.type = "button";
+          qb.className = `quick-btn${Number(state.customAmount) === amt ? " active" : ""}`;
+          qb.textContent = formatPrice(amt);
+          qb.addEventListener("click", () => {
+            state.customAmount = amt;
+            $("customAmountInput").value = amt;
+            updateCustomBox();
+            updateButtonAmount();
+            renderPreviewCanvas();
+          });
+          quickWrap.appendChild(qb);
+        });
+        if (!$("customAmountInput").value) {
+          $("customAmountInput").value = state.customAmount;
+        }
+      } else {
+        box.classList.remove("show");
+      }
+    }
+
+    function updateButtonAmount() {
+      $("btnAmountLabel").textContent = formatPrice(getCurrentAmount());
+    }
+
+    function renderPaymentDetails() {
+      const wrap = $("paymentMethodsList");
+      wrap.innerHTML = "";
+      CONFIG.paymentDetails.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "pay-row";
+        row.innerHTML = `
+          <div>
+            <div class="pay-key">${item.label}</div>
+            <div class="pay-val">${item.value}</div>
+          </div>
+          ${item.copyable ? `<button type="button" class="copy-btn">Копировать</button>` : ""}
+        `;
+        if (item.copyable) {
+          const btn = row.querySelector(".copy-btn");
+          btn.addEventListener("click", () => copyText(item.value, btn));
+        }
+        wrap.appendChild(row);
+      });
+    }
+
+    async function copyText(text, btnEl) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      btnEl.textContent = "Скопировано";
+      btnEl.classList.add("copied");
+      showToast("Реквизиты скопированы");
+      setTimeout(() => {
+        btnEl.textContent = "Копировать";
+        btnEl.classList.remove("copied");
+      }, 1800);
+    }
+
+    // ---------- Active Order Persistence (Crash/Reload Protection) ----------
+    function saveActiveOrder(order) {
+      state.activeOrder = order;
+      try {
+        localStorage.setItem(STORAGE_ACTIVE_ORDER, JSON.stringify(order));
+      } catch {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("order", order.code);
+        history.replaceState({}, "", url.toString());
+      } catch {}
+    }
+
+    function loadSavedOrder() {
+      try {
+        const raw = localStorage.getItem(STORAGE_ACTIVE_ORDER);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.code || !parsed.createdAt) return null;
+        if (Date.now() - parsed.createdAt > ACTIVE_ORDER_TTL_MS) {
+          localStorage.removeItem(STORAGE_ACTIVE_ORDER);
+          return null;
+        }
+        return parsed;
+      } catch {
+        return null;
+      }
+    }
+
+    function showScreen(name) {
+      $("screenBuilder").classList.toggle("active", name === "builder");
+      $("screenPayment").classList.toggle("active", name === "payment");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openPaymentScreen(order, isRecovered = false) {
+      $("payCodeBadge").textContent = `#${order.code}`;
+      $("payAmountText").textContent = formatPrice(order.amount);
+      const formatLabel = order.format === "pickup" ? "Бумажный в конверте (самовывоз)" : "Электронный файл в мессенджер";
+      $("paySummaryMeta").innerHTML = `${order.packageName} · Для: <strong>${order.recipientName}</strong><br/>Формат: ${formatLabel}`;
+      $("commentCodeText").textContent = `#${order.code}`;
+
+      $("afterPayHint").textContent = order.format === "pickup"
+        ? "После проверки оплаты мы подпишем ваш бланк в конверте и напишем, когда его можно забрать."
+        : "После проверки оплаты мы сразу пришлём вам готовый именной сертификат без водяного знака прямо в этот чат.";
+
+      const rec = $("recoveryBanner");
+      if (isRecovered) {
+        rec.innerHTML = `<strong>Заказ #${order.code} восстановлен.</strong> Если вы уже сделали перевод в банке — нажмите кнопку ниже, чтобы отправить чек.`;
+        rec.classList.add("show");
+      } else {
+        rec.classList.remove("show");
+      }
+
+      renderMessengerButtons(order);
+      showScreen("payment");
+    }
+
+    function buildMessengerMessage(order) {
+      const formatLabel = order.format === "pickup" ? "Бумажный в конверте (заберу в студии)" : "Электронный сертификат (PDF/PNG)";
+      let text = `Здравствуйте! Оплатил(а) подарочный сертификат #${order.code}\n`;
+      text += `• Услуга: ${order.packageName} (${formatPrice(order.amount)})\n`;
+      text += `• Для кого: ${order.recipientName}\n`;
+      if (order.giftNote) text += `• Пожелание: ${order.giftNote}\n`;
+      text += `• Формат: ${formatLabel}\n`;
+      text += `Прикрепляю чек об оплате 👇`;
+      return text;
+    }
+
+    function renderMessengerButtons(order) {
+      const wrap = $("messengerButtons");
+      wrap.innerHTML = "";
+
+      if (CONFIG.telegramUsername) {
+        const btnTg = document.createElement("button");
+        btnTg.type = "button";
+        btnTg.className = "btn btn-tg";
+        btnTg.textContent = "Я оплатил(а) — отправить чек в Telegram";
+        btnTg.addEventListener("click", () => handlePaidSubmit(order, "telegram", btnTg));
+        wrap.appendChild(btnTg);
+      }
+
+      if (CONFIG.whatsappPhone) {
+        const btnWa = document.createElement("button");
+        btnWa.type = "button";
+        btnWa.className = "btn btn-wa";
+        btnWa.textContent = "Я оплатил(а) — отправить чек в WhatsApp";
+        btnWa.addEventListener("click", () => handlePaidSubmit(order, "whatsapp", btnWa));
+        wrap.appendChild(btnWa);
+      }
+    }
+
+    // ---------- Submit Order ONLY on "I Paid" (Anti-Spam) ----------
+    async function recordOrderToBackend(order) {
+      const payload = {
+        action: "createOrder",
+        code: order.code,
+        recipientName: order.recipientName,
+        giftNote: order.giftNote || "",
+        packageName: order.packageName,
+        amount: order.amount,
+        currency: CONFIG.currency,
+        format: order.format,
+        createdAt: new Date(order.createdAt).toISOString()
+      };
+
+      // Mode 1: Real Google Sheets via Apps Script (no CORS preflight thanks to text/plain)
+      if (CONFIG.SCRIPT_URL) {
+        try {
+          await fetch(CONFIG.SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          // Even if network hiccups, messenger message still carries full order details
+          console.warn("Sheet sync fallback:", err);
+        }
+        return;
+      }
+
+      // Mode 2: Local Demo DB (duplicate-safe by order code)
+      try {
+        const db = JSON.parse(localStorage.getItem(STORAGE_DEMO_DB) || "[]");
+        const existingIdx = db.findIndex((o) => o.code === order.code);
+        const record = {
+          ...payload,
+          status: "PENDING",
+          updatedAt: new Date().toISOString()
+        };
+        if (existingIdx >= 0) {
+          if (db[existingIdx].status === "PENDING") {
+            db[existingIdx] = record;
+          }
+        } else {
+          db.unshift(record);
+        }
+        localStorage.setItem(STORAGE_DEMO_DB, JSON.stringify(db));
+      } catch {}
+    }
+
+    async function handlePaidSubmit(order, channel, btnEl) {
+      const originalText = btnEl.textContent;
+      btnEl.disabled = true;
+      btnEl.textContent = "Фиксируем заказ...";
+
+      await recordOrderToBackend(order);
+
+      const text = encodeURIComponent(buildMessengerMessage(order));
+      const targetUrl = channel === "telegram"
+        ? `https://t.me/${CONFIG.telegramUsername}?text=${text}`
+        : `https://wa.me/${CONFIG.whatsappPhone}?text=${text}`;
+
+      btnEl.disabled = false;
+      btnEl.textContent = originalText;
+
+      // Redirect to messenger
+      window.location.href = targetUrl;
+    }
+
+    // ---------- Event Listeners ----------
+    $("recipientName").addEventListener("input", (e) => {
+      state.recipientName = e.target.value;
+      $("nameError").classList.remove("show");
+      renderPreviewCanvas();
+    });
+
+    $("giftNote").addEventListener("input", (e) => {
+      state.giftNote = e.target.value;
+      renderPreviewCanvas();
+    });
+
+    $("customAmountInput").addEventListener("input", (e) => {
+      state.customAmount = Number(e.target.value) || 0;
+      updateButtonAmount();
+      renderPreviewCanvas();
+    });
+
+    document.querySelectorAll(".format-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.format = btn.dataset.format;
+        document.querySelectorAll(".format-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        $("pickupNote").classList.toggle("show", state.format === "pickup");
+      });
+    });
+
+    $("btnToPayment").addEventListener("click", () => {
+      const name = $("recipientName").value.trim();
+      if (!name) {
+        $("nameError").classList.add("show");
+        $("recipientName").focus();
+        return;
+      }
+
+      const pack = getCurrentPackage();
+      const amount = getCurrentAmount();
+
+      // Reuse same code if user just came back to edit without losing their payment code
+      const existing = loadSavedOrder();
+      const code = (existing && existing.code) ? existing.code : generateOrderCode();
+
+      const order = {
+        code,
+        packageId: pack.id,
+        packageName: pack.name,
+        amount,
+        recipientName: name,
+        giftNote: $("giftNote").value.trim(),
+        format: state.format,
+        createdAt: Date.now()
+      };
+
+      saveActiveOrder(order);
+      openPaymentScreen(order, false);
+    });
+
+    $("btnEditOrder").addEventListener("click", () => {
+      const saved = loadSavedOrder();
+      if (saved) {
+        $("btnRestoreFromBuilder").classList.add("show");
+        $("btnRestoreFromBuilder").textContent = `Вернуться к оплате заказа #${saved.code}`;
+      }
+      showScreen("builder");
+    });
+
+    $("btnRestoreFromBuilder").addEventListener("click", () => {
+      const saved = loadSavedOrder();
+      if (saved) openPaymentScreen(saved, true);
+    });
+
+    $("btnNewOrder").addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_ACTIVE_ORDER); } catch {}
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.delete("order");
+        history.replaceState({}, "", url.toString());
+      } catch {}
+      state.activeOrder = null;
+      state.recipientName = "";
+      state.giftNote = "";
+      $("recipientName").value = "";
+      $("giftNote").value = "";
+      $("btnRestoreFromBuilder").classList.remove("show");
+      renderPreviewCanvas();
+      showScreen("builder");
+    });
+
+    // ---------- Boot ----------
+    initStaticUI();
+
+    // Auto-recover if browser reloaded while user was in banking app
+    const savedOnBoot = loadSavedOrder();
+    if (savedOnBoot) {
+      state.selectedPackId = savedOnBoot.packageId || state.selectedPackId;
+      state.recipientName = savedOnBoot.recipientName || "";
+      state.giftNote = savedOnBoot.giftNote || "";
+      state.format = savedOnBoot.format || "digital";
+      $("recipientName").value = state.recipientName;
+      $("giftNote").value = state.giftNote;
+      document.querySelectorAll(".format-btn").forEach((b) => b.classList.toggle("active", b.dataset.format === state.format));
+      $("pickupNote").classList.toggle("show", state.format === "pickup");
+      renderPackages();
+      updateButtonAmount();
+      openPaymentScreen(savedOnBoot, true);
+    }
+
+    // Re-render canvas once custom Google Fonts finish loading
+    renderPreviewCanvas();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(renderPreviewCanvas);
+    }
+  </script>
+</body>
+</html>
