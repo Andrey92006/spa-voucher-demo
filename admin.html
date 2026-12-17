@@ -123,9 +123,9 @@
     /* ================= ADMIN LAYOUT ================= */
     .admin-app {
       display: none;
-      max-width: 960px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding-bottom: 48px;
+      padding-bottom: 52px;
     }
 
     .admin-header {
@@ -292,7 +292,6 @@
       }
     }
 
-    /* Single crisp scrollable row for filter pills on mobile */
     .status-tabs {
       display: flex;
       flex-wrap: nowrap;
@@ -347,19 +346,35 @@
       cursor: pointer;
     }
 
-    /* ================= COMPACT ORDER CARDS ================= */
+    /* ================= COMPACT ORDER CARDS (2-COL ON LAPTOP) ================= */
     .orders-list {
       padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (min-width: 820px) {
+      .orders-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .admin-header {
+        padding: 22px 26px 24px;
+      }
+
+      .controls-wrap, .orders-list {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
     }
 
     .order-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 14px 15px;
+      padding: 15px 16px;
       box-shadow: 0 4px 16px rgba(28, 35, 31, 0.03);
       transition: opacity 0.2s ease;
     }
@@ -603,6 +618,7 @@
     }
 
     .empty-state {
+      grid-column: 1 / -1;
       text-align: center;
       padding: 40px 20px;
       background: #FFFFFF;
@@ -630,7 +646,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: var(--bg);
       border-radius: 22px;
       padding: 20px 18px;
@@ -703,13 +719,20 @@
       gap: 8px;
     }
 
+    .pv-controls-row {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
     .seg-btn {
       padding: 9px 8px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: #FFFFFF;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -750,7 +773,7 @@
     .canvas-preview-wrap {
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 12px 26px rgba(22, 30, 25, 0.18);
+      box-shadow: 0 12px 26px rgba(22, 30, 25, 0.2);
       margin-bottom: 12px;
       background: #1C231F;
     }
@@ -829,8 +852,8 @@
   <div class="pin-screen" id="pinScreen">
     <div class="pin-card">
       <div class="pin-kicker">ATELIER BODY &amp; SPA</div>
-      <h1 class="pin-title">Панель мастера</h1>
-      <p class="pin-sub">Введите ПИН-код для управления заказами и сертификатами</p>
+      <h1 class="pin-title" id="pinTitle">Панель мастера</h1>
+      <p class="pin-sub" id="pinSub">Введите ПИН-код для управления заказами и сертификатами</p>
       <input
         type="password"
         id="pinInput"
@@ -853,26 +876,26 @@
           <div class="brand-sub" id="modeSubtitle">Учёт сертификатов и выручки</div>
         </div>
         <div class="header-actions">
-          <a href="/" class="btn-ghost-light">Витрина</a>
+          <a href="/" class="btn-ghost-light" id="storefrontLink">Витрина</a>
           <button type="button" class="btn-ghost-light" id="refreshBtn">Обновить</button>
         </div>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card gold">
-          <div class="kpi-label">Выручка (оплачено)</div>
+          <div class="kpi-label" id="kpiRevLabel">Выручка (оплачено)</div>
           <div class="kpi-value" id="kpiRevenue">0 €</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Активные</div>
+          <div class="kpi-label" id="kpiPaidLabel">Активные</div>
           <div class="kpi-value" id="kpiPaid">0</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Ожидают оплаты</div>
+          <div class="kpi-label" id="kpiPendLabel">Ожидают оплаты</div>
           <div class="kpi-value" id="kpiPending">0</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Использовано</div>
+          <div class="kpi-label" id="kpiUsedLabel">Использовано</div>
           <div class="kpi-value" id="kpiUsed">0</div>
         </div>
       </div>
@@ -891,16 +914,16 @@
 
       <div class="filter-bar">
         <div class="status-tabs" id="statusTabs">
-          <button type="button" class="tab-btn active" data-filter="ALL">Все</button>
-          <button type="button" class="tab-btn" data-filter="PENDING">Ожидают</button>
-          <button type="button" class="tab-btn" data-filter="PAID">Оплачены</button>
-          <button type="button" class="tab-btn" data-filter="USED">Использованы</button>
-          <button type="button" class="tab-btn" data-filter="CANCELLED">Аннулированы</button>
+          <button type="button" class="tab-btn active" data-filter="ALL" id="tabAll">Все</button>
+          <button type="button" class="tab-btn" data-filter="PENDING" id="tabPending">Ожидают</button>
+          <button type="button" class="tab-btn" data-filter="PAID" id="tabPaid">Оплачены</button>
+          <button type="button" class="tab-btn" data-filter="USED" id="tabUsed">Использованы</button>
+          <button type="button" class="tab-btn" data-filter="CANCELLED" id="tabCancelled">Аннулированы</button>
         </div>
 
         <label class="hide-cancelled-label">
           <input type="checkbox" id="hideCancelledCheck" checked />
-          Скрыть аннулированные
+          <span id="hideCancelledLabel">Скрыть аннулированные</span>
         </label>
       </div>
     </div>
@@ -908,7 +931,7 @@
     <div class="orders-list" id="ordersList"></div>
   </div>
 
-  <!-- ==================== MODAL: CERTIFICATE PREVIEW & SEND ==================== -->
+  <!-- ==================== MODAL: CERTIFICATE PREVIEW & SEND (EXACTLY 3 BUTTONS) ==================== -->
   <div class="modal-backdrop" id="previewModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -917,28 +940,31 @@
       </div>
 
       <div class="canvas-preview-wrap">
-        <canvas id="previewCanvas" width="1200" height="750"></canvas>
+        <canvas id="previewCanvas" width="1280" height="720"></canvas>
       </div>
 
-      <div class="m-field">
+      <div class="pv-controls-row">
         <div class="seg-2">
-          <button type="button" class="seg-btn active" id="pvThemeDark" data-pvtheme="dark">Тёмный (хвоя)</button>
-          <button type="button" class="seg-btn" id="pvThemeLight" data-pvtheme="light">Светлый (крем)</button>
+          <button type="button" class="seg-btn active" id="pvThemeDark" data-pvtheme="dark">Тёмный</button>
+          <button type="button" class="seg-btn" id="pvThemeLight" data-pvtheme="light">Светлый</button>
+        </div>
+        <div class="seg-2">
+          <button type="button" class="seg-btn active" id="pvLangRu" data-pvlang="ru">RU</button>
+          <button type="button" class="seg-btn" id="pvLangUa" data-pvlang="ua">UA</button>
         </div>
       </div>
 
       <div class="m-field">
-        <label class="m-label" for="clientMsgBox">Готовый текст для клиента</label>
+        <label class="m-label" for="clientMsgBox" id="clientMsgLabel">Готовый текст для клиента</label>
         <textarea id="clientMsgBox" class="m-textarea"></textarea>
       </div>
 
       <div class="preview-actions-stack">
         <button type="button" class="btn-share-main" id="shareClientBtn">Отправить клиенту (PNG + текст)</button>
         <div class="seg-2">
-          <a href="#" target="_blank" rel="noopener" class="btn-secondary-act" id="tgClientShareBtn">Текст в Telegram</a>
           <button type="button" class="btn-secondary-act" id="downloadPngBtn">Скачать PNG</button>
+          <button type="button" class="btn-secondary-act" id="copyClientTextBtn">Скопировать текст</button>
         </div>
-        <button type="button" class="btn-secondary-act" id="copyClientTextBtn">Скопировать только текст</button>
       </div>
 
       <div class="toast-note" id="previewToast"></div>
@@ -949,12 +975,12 @@
   <div class="modal-backdrop" id="manualModal">
     <div class="modal-card">
       <div class="modal-head">
-        <h2 class="modal-title">Создать сертификат</h2>
+        <h2 class="modal-title" id="manualModalTitle">Создать сертификат</h2>
         <button type="button" class="modal-close" data-close-modal="manualModal">&times;</button>
       </div>
 
       <div class="m-field">
-        <label class="m-label">Статус оплаты при создании</label>
+        <label class="m-label" id="mStatusLabel">Статус оплаты при создании</label>
         <div class="seg-2">
           <button type="button" class="seg-btn active" id="mStatusPending" data-mstatus="PENDING">Ожидает оплаты</button>
           <button type="button" class="seg-btn" id="mStatusPaid" data-mstatus="PAID">Уже оплачен</button>
@@ -962,28 +988,22 @@
       </div>
 
       <div class="m-field">
-        <label class="m-label" for="mPackageSelect">Услуга или номинал</label>
-        <select id="mPackageSelect" class="m-select">
-          <option value="Классический релакс-массаж|75">Классический релакс-массаж — 75 €</option>
-          <option value="SPA-ритуал «Перезагрузка»|120" selected>SPA-ритуал «Перезагрузка» — 120 €</option>
-          <option value="Ритуал для двоих «Гармония»|190">Ритуал для двоих «Гармония» — 190 €</option>
-          <option value="Свободный номинал|custom">Свободный номинал (указать сумму)</option>
-          <option value="__custom_service__|custom_service">Своё название услуги (ввести вручную)</option>
-        </select>
+        <label class="m-label" for="mPackageSelect" id="mPkgLabel">Услуга или номинал</label>
+        <select id="mPackageSelect" class="m-select"></select>
       </div>
 
       <div class="m-field" id="mCustomServiceNameField" style="display:none;">
-        <label class="m-label" for="mCustomServiceName">Название услуги / комбо</label>
+        <label class="m-label" for="mCustomServiceName" id="mCustomSvcLabel">Название услуги / комбо</label>
         <input type="text" id="mCustomServiceName" class="m-input" placeholder="Например: Массаж спины + уход за лицом" />
       </div>
 
       <div class="m-field" id="mCustomAmountField" style="display:none;">
-        <label class="m-label" for="mCustomAmount">Сумма (€)</label>
+        <label class="m-label" for="mCustomAmount" id="mCustomAmtLabel">Сумма (€)</label>
         <input type="number" id="mCustomAmount" class="m-input" value="100" min="10" />
       </div>
 
       <div class="m-field">
-        <label class="m-label">Формат</label>
+        <label class="m-label" id="mFmtLabel">Формат</label>
         <div class="seg-2">
           <button type="button" class="seg-btn active" id="mFmtDigital" data-mfmt="digital">Электронный</button>
           <button type="button" class="seg-btn" id="mFmtEnvelope" data-mfmt="envelope">В конверте</button>
@@ -991,7 +1011,7 @@
       </div>
 
       <div class="m-field" id="mThemeField">
-        <label class="m-label">Оформление электронного файла</label>
+        <label class="m-label" id="mThemeLabel">Оформление электронного файла</label>
         <div class="seg-2">
           <button type="button" class="seg-btn active" id="mThemeDark" data-mtheme="dark">Тёмный (хвоя)</button>
           <button type="button" class="seg-btn" id="mThemeLight" data-mtheme="light">Светлый (крем)</button>
@@ -999,7 +1019,7 @@
       </div>
 
       <div class="m-field" id="mHwField" style="display:none;">
-        <label class="m-label">Заполнение конверта</label>
+        <label class="m-label" id="mHwLabel">Заполнение конверта</label>
         <div class="seg-2">
           <button type="button" class="seg-btn active" id="mHwMaster" data-mhw="master">Подписать мастером</button>
           <button type="button" class="seg-btn" id="mHwBlank" data-mhw="blank">Пустой бланк</button>
@@ -1007,17 +1027,17 @@
       </div>
 
       <div class="m-field">
-        <label class="m-label" for="mRecipient">Для кого</label>
+        <label class="m-label" for="mRecipient" id="mRecLabel">Для кого</label>
         <input type="text" id="mRecipient" class="m-input" placeholder="Имя получателя (или пусто для бланка)" />
       </div>
 
       <div class="m-field">
-        <label class="m-label" for="mWish">Пожелание (необязательно)</label>
+        <label class="m-label" for="mWish" id="mWishLabel">Пожелание (необязательно)</label>
         <input type="text" id="mWish" class="m-input" maxlength="90" placeholder="Например: С Новым годом!" />
       </div>
 
       <div class="m-field">
-        <label class="m-label" for="mNote">Комментарий админа (необязательно)</label>
+        <label class="m-label" for="mNote" id="mNoteLabel">Комментарий админа (необязательно)</label>
         <input type="text" id="mNote" class="m-input" placeholder="Например: Заберёт завтра, оплата наличными" />
       </div>
 
@@ -1034,24 +1054,19 @@
         <h2 class="modal-title" id="cancelModalTitle">Аннулировать заказ</h2>
         <button type="button" class="modal-close" data-close-modal="cancelModal">&times;</button>
       </div>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;" id="cancelDescText">
         Заказ останется в истории с отметкой «Аннулирован», но его сумма вычтется из общей выручки.
       </p>
 
-      <div class="reason-chips">
-        <button type="button" class="reason-chip" data-reason="Тестовый заказ">Тестовый заказ</button>
-        <button type="button" class="reason-chip" data-reason="Клиент передумал">Клиент передумал</button>
-        <button type="button" class="reason-chip" data-reason="Ошибка в данных">Ошибка в данных</button>
-        <button type="button" class="reason-chip" data-reason="Дубль заказа">Дубль заказа</button>
-      </div>
+      <div class="reason-chips" id="reasonChipsWrap"></div>
 
       <div class="m-field">
-        <label class="m-label" for="cancelReasonInput">Причина аннулирования (запишется в комментарий)</label>
+        <label class="m-label" for="cancelReasonInput" id="cancelReasonLabel">Причина аннулирования (запишется в комментарий)</label>
         <input type="text" id="cancelReasonInput" class="m-input" placeholder="Например: Тестовый заказ" />
       </div>
 
       <div class="seg-2" style="margin-top:14px;">
-        <button type="button" class="seg-btn" data-close-modal="cancelModal">Отмена</button>
+        <button type="button" class="seg-btn" data-close-modal="cancelModal" id="cancelBackBtn">Отмена</button>
         <button type="button" class="btn-primary" style="background:var(--danger);" id="confirmCancelBtn">Аннулировать</button>
       </div>
     </div>
@@ -1066,8 +1081,282 @@
       CURRENCY: '€'
     };
 
+    const ADMIN_I18N = {
+      ru: {
+        pageTitle: 'Панель мастера — Atelier Body & SPA',
+        pinTitle: 'Панель мастера',
+        pinSub: 'Введите ПИН-код для управления заказами и сертификатами',
+        pinError: 'Неверный ПИН-код',
+        pinEnter: 'Войти',
+        modeSynced: 'Синхронизировано с Google Таблицей',
+        modeLocal: 'Автономный режим (локальная база браузера)',
+        storefront: 'Витрина',
+        refresh: 'Обновить',
+        kpiRev: 'Выручка (оплачено)',
+        kpiPaid: 'Активные',
+        kpiPend: 'Ожидают оплаты',
+        kpiUsed: 'Использовано',
+        searchPh: 'Поиск по коду (#6315), имени, услуге или комментарию...',
+        addManual: '+ Создать вручную',
+        tabAll: 'Все',
+        tabPending: 'Ожидают',
+        tabPaid: 'Оплачены',
+        tabUsed: 'Использованы',
+        tabCancelled: 'Аннулированы',
+        hideCancelled: 'Скрыть аннулированные',
+        emptyTitle: 'Заказов пока нет',
+        emptySub: 'Оформите тестовый сертификат на витрине или нажмите «+ Создать вручную» сверху.',
+        statusLabels: { PENDING: 'Ожидает оплаты', PAID: 'Оплачен', USED: 'Использован', CANCELLED: 'Аннулирован' },
+        lblFor: 'Для кого',
+        lblFormat: 'Формат',
+        lblService: 'Услуга / номинал',
+        fmtEnvBlank: 'Конверт · пустой бланк',
+        fmtEnvMaster: 'Конверт · подпись мастера',
+        fmtDigDark: 'Электронный · тёмный',
+        fmtDigLight: 'Электронный · светлый',
+        dateCreated: 'Создан',
+        datePaid: 'Оплачен',
+        dateUsed: 'Использован',
+        dateCancelled: 'Аннулирован',
+        notePrefix: 'Комментарий',
+        noteEmpty: 'Нет комментария админа',
+        noteEdit: 'Изменить',
+        noteAdd: '+ Комментарий',
+        notePh: 'Скидка, самовывоз, причина отмены...',
+        noteSave: 'Сохранить',
+        btnConfirm: 'Подтвердить оплату',
+        btnPreview: 'Посмотреть макет',
+        btnUsed: 'Использован ✓',
+        btnCancel: 'Аннулировать',
+        pvModalPrefix: 'Сертификат',
+        pvDark: 'Тёмный',
+        pvLight: 'Светлый',
+        clientMsgLabel: 'Готовый текст для клиента',
+        btnShareMain: 'Отправить клиенту (PNG + текст)',
+        btnDownloadPng: 'Скачать PNG',
+        btnCopyText: 'Скопировать текст',
+        toastPngSaved: 'Файл PNG сохранён',
+        toastTextCopied: 'Текст скопирован ✓',
+        toastCopyFallback: 'Выделите и скопируйте текст вручную',
+        toastDesktopShare: 'PNG скачан, а текст скопирован — просто вставьте в чат клиенту',
+        mTitle: 'Создать сертификат',
+        mStatusLabel: 'Статус оплаты при создании',
+        mStatusPending: 'Ожидает оплаты',
+        mStatusPaid: 'Уже оплачен',
+        mPkgLabel: 'Услуга или номинал',
+        mCustomSvcLabel: 'Название услуги / комбо',
+        mCustomSvcPh: 'Например: Массаж спины + уход за лицом',
+        mCustomAmtLabel: 'Сумма (€)',
+        mFmtLabel: 'Формат',
+        mFmtDigital: 'Электронный',
+        mFmtEnvelope: 'В конверте',
+        mThemeLabel: 'Оформление электронного файла',
+        mThemeDark: 'Тёмный (хвоя)',
+        mThemeLight: 'Светлый (крем)',
+        mHwLabel: 'Заполнение конверта',
+        mHwMaster: 'Подписать мастером',
+        mHwBlank: 'Пустой бланк',
+        mRecLabel: 'Для кого',
+        mRecPh: 'Имя получателя (или пусто для бланка)',
+        mWishLabel: 'Пожелание (необязательно)',
+        mWishPh: 'Например: С Новым годом!',
+        mNoteLabel: 'Комментарий админа (необязательно)',
+        mNotePh: 'Например: Заберёт завтра, оплата наличными',
+        mCreateBtn: 'Создать заказ',
+        mPackages: [
+          { val: 'Классический релакс-массаж|75', label: 'Классический релакс-массаж — 75 €' },
+          { val: 'SPA-ритуал «Перезагрузка»|120', label: 'SPA-ритуал «Перезагрузка» — 120 €', selected: true },
+          { val: 'Ритуал для двоих «Гармония»|190', label: 'Ритуал для двоих «Гармония» — 190 €' },
+          { val: 'Свободный номинал|custom', label: 'Свободный номинал (указать сумму)' },
+          { val: '__custom_service__|custom_service', label: 'Своё название услуги (ввести вручную)' }
+        ],
+        defaultCustomSvc: 'Индивидуальный SPA-комплекс',
+        blankName: 'Пустой бланк',
+        noName: 'Без имени',
+        cancelTitlePrefix: 'Аннулировать заказ',
+        cancelDesc: 'Заказ останется в истории с отметкой «Аннулирован», но его сумма вычтется из общей выручки.',
+        cancelReasons: ['Тестовый заказ', 'Клиент передумал', 'Ошибка в данных', 'Дубль заказа'],
+        cancelReasonLabel: 'Причина аннулирования (запишется в комментарий)',
+        cancelReasonPh: 'Например: Тестовый заказ',
+        cancelBack: 'Отмена',
+        cancelConfirm: 'Аннулировать',
+        cancelNoteTag: 'Аннулирован'
+      },
+      ua: {
+        pageTitle: 'Панель майстра — Atelier Body & SPA',
+        pinTitle: 'Панель майстра',
+        pinSub: 'Введіть ПІН-код для керування замовленнями та сертифікатами',
+        pinError: 'Невірний ПІН-код',
+        pinEnter: 'Увійти',
+        modeSynced: 'Синхронізовано з Google Таблицею',
+        modeLocal: 'Автономний режим (локальна база браузера)',
+        storefront: 'Вітрина',
+        refresh: 'Оновити',
+        kpiRev: 'Виручка (оплачено)',
+        kpiPaid: 'Активні',
+        kpiPend: 'Очікують оплати',
+        kpiUsed: 'Використано',
+        searchPh: 'Пошук за кодом (#6315), ім’ям, послугою чи коментарем...',
+        addManual: '+ Створити вручну',
+        tabAll: 'Усі',
+        tabPending: 'Очікують',
+        tabPaid: 'Оплачені',
+        tabUsed: 'Використані',
+        tabCancelled: 'Анульовані',
+        hideCancelled: 'Приховати анульовані',
+        emptyTitle: 'Замовлень поки немає',
+        emptySub: 'Оформіть тестовий сертифікат на вітрині або натисніть «+ Створити вручну» зверху.',
+        statusLabels: { PENDING: 'Очікує оплати', PAID: 'Оплачений', USED: 'Використаний', CANCELLED: 'Анульований' },
+        lblFor: 'Для кого',
+        lblFormat: 'Формат',
+        lblService: 'Послуга / номінал',
+        fmtEnvBlank: 'Конверт · порожній бланк',
+        fmtEnvMaster: 'Конверт · підпис майстра',
+        fmtDigDark: 'Електронний · темний',
+        fmtDigLight: 'Електронний · світлий',
+        dateCreated: 'Створено',
+        datePaid: 'Оплачено',
+        dateUsed: 'Використано',
+        dateCancelled: 'Анульовано',
+        notePrefix: 'Коментар',
+        noteEmpty: 'Немає коментаря адміна',
+        noteEdit: 'Змінити',
+        noteAdd: '+ Коментар',
+        notePh: 'Знижка, самовивіз, причина скасування...',
+        noteSave: 'Зберегти',
+        btnConfirm: 'Підтвердити оплату',
+        btnPreview: 'Переглянути макет',
+        btnUsed: 'Використаний ✓',
+        btnCancel: 'Анулювати',
+        pvModalPrefix: 'Сертифікат',
+        pvDark: 'Темний',
+        pvLight: 'Світлий',
+        clientMsgLabel: 'Готовий текст для клієнта',
+        btnShareMain: 'Надіслати клієнту (PNG + текст)',
+        btnDownloadPng: 'Завантажити PNG',
+        btnCopyText: 'Скопіювати текст',
+        toastPngSaved: 'Файл PNG збережено',
+        toastTextCopied: 'Текст скопійовано ✓',
+        toastCopyFallback: 'Виділіть і скопіюйте текст вручну',
+        toastDesktopShare: 'PNG завантажено, а текст скопійовано — просто вставте в чат клієнту',
+        mTitle: 'Створити сертифікат',
+        mStatusLabel: 'Статус оплати при створенні',
+        mStatusPending: 'Очікує оплати',
+        mStatusPaid: 'Вже оплачений',
+        mPkgLabel: 'Послуга або номінал',
+        mCustomSvcLabel: 'Назва послуги / комбо',
+        mCustomSvcPh: 'Наприклад: Масаж спини + догляд за обличчям',
+        mCustomAmtLabel: 'Сума (€)',
+        mFmtLabel: 'Формат',
+        mFmtDigital: 'Електронний',
+        mFmtEnvelope: 'У конверті',
+        mThemeLabel: 'Оформлення електронного файлу',
+        mThemeDark: 'Темний (хвоя)',
+        mThemeLight: 'Світлий (крем)',
+        mHwLabel: 'Заповнення конверта',
+        mHwMaster: 'Підписати майстром',
+        mHwBlank: 'Порожній бланк',
+        mRecLabel: 'Для кого',
+        mRecPh: 'Ім’я отримувача (або порожньо для бланка)',
+        mWishLabel: 'Побажання (необов’язково)',
+        mWishPh: 'Наприклад: З Новим роком!',
+        mNoteLabel: 'Коментар адміна (необов’язково)',
+        mNotePh: 'Наприклад: Забере завтра, оплата готівкою',
+        mCreateBtn: 'Створити замовлення',
+        mPackages: [
+          { val: 'Класичний релакс-масаж|75', label: 'Класичний релакс-масаж — 75 €' },
+          { val: 'SPA-ритуал «Перезавантаження»|120', label: 'SPA-ритуал «Перезавантаження» — 120 €', selected: true },
+          { val: 'Ритуал для двох «Гармонія»|190', label: 'Ритуал для двох «Гармонія» — 190 €' },
+          { val: 'Вільний номінал|custom', label: 'Вільний номінал (вказати суму)' },
+          { val: '__custom_service__|custom_service', label: 'Власна назва послуги (ввести вручну)' }
+        ],
+        defaultCustomSvc: 'Індивідуальний SPA-комплекс',
+        blankName: 'Порожній бланк',
+        noName: 'Без імені',
+        cancelTitlePrefix: 'Анулювати замовлення',
+        cancelDesc: 'Замовлення залишиться в історії з позначкою «Анульований», але його сума відніметься із загальної виручки.',
+        cancelReasons: ['Тестове замовлення', 'Клієнт передумав', 'Помилка в даних', 'Дубль замовлення'],
+        cancelReasonLabel: 'Причина анулювання (запишеться в коментар)',
+        cancelReasonPh: 'Наприклад: Тестове замовлення',
+        cancelBack: 'Скасувати',
+        cancelConfirm: 'Анулювати',
+        cancelNoteTag: 'Анульовано'
+      }
+    };
+
+    // Texts rendered inside the PNG certificate & client message (switchable RU / UA)
+    const CERT_I18N = {
+      ru: {
+        kicker: 'П О Д А Р О Ч Н Ы Й   С Е Р Т И Ф И К А Т',
+        forLabel: 'Д Л Я   К О Г О',
+        defaultGuest: 'Дорогого гостя',
+        validity: 'Действует 3 месяца',
+        codeLabel: 'КОД СЕРТИФИКАТА',
+        buildMsg: order => {
+          const cur = order.currency || CONFIG.CURRENCY;
+          const lines = [
+            `Здравствуйте! Ваш подарочный сертификат ${CONFIG.STUDIO_NAME} готов ✨`,
+            ``,
+            `Код сертификата: #${order.code}`,
+            `Для кого: ${order.recipientName || 'Дорогого гостя'}`,
+            `Услуга: ${order.packageName} (${order.amount} ${cur})`,
+            `Срок действия: 3 месяца`
+          ];
+          if (order.giftNote) lines.push(`Пожелание: «${order.giftNote}»`);
+          lines.push(``);
+          lines.push(`Для записи просто напишите нам и назовите код #${order.code}. Ждём вас!`);
+          return lines.join('\n');
+        }
+      },
+      ua: {
+        kicker: 'П О Д А Р У Н К О В И Й   С Е Р Т И Ф І К А Т',
+        forLabel: 'Д Л Я   К О Г О',
+        defaultGuest: 'Дорогого гостя',
+        validity: 'Діє 3 місяці',
+        codeLabel: 'КОД СЕРТИФІКАТА',
+        buildMsg: order => {
+          const cur = order.currency || CONFIG.CURRENCY;
+          const lines = [
+            `Вітаємо! Ваш подарунковий сертифікат ${CONFIG.STUDIO_NAME} готовий ✨`,
+            ``,
+            `Код сертифіката: #${order.code}`,
+            `Для кого: ${order.recipientName || 'Дорогого гостя'}`,
+            `Послуга: ${order.packageName} (${order.amount} ${cur})`,
+            `Термін дії: 3 місяці`
+          ];
+          if (order.giftNote) lines.push(`Побажання: «${order.giftNote}»`);
+          lines.push(``);
+          lines.push(`Для запису просто напишіть нам і назвіть код #${order.code}. Чекаємо на вас!`);
+          return lines.join('\n');
+        }
+      }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const ADMIN_LANG = (urlParams.get('lang') || '').toLowerCase() === 'ua' ? 'ua' : 'ru';
+    const AT = ADMIN_I18N[ADMIN_LANG];
+
     const LOCAL_ORDERS_KEY = 'atelier_spa_orders_v2';
     const PIN_SESSION_KEY = 'atelier_spa_admin_pin_ok';
+
+    // Cached certificate PNG backgrounds
+    const certBgCache = { dark: null, light: null };
+
+    function loadCertBg(theme) {
+      return new Promise(resolve => {
+        if (certBgCache[theme]) {
+          resolve(certBgCache[theme]);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          certBgCache[theme] = img;
+          resolve(img);
+        };
+        img.onerror = () => resolve(null);
+        img.src = theme === 'light' ? 'cert-bg-light.png' : 'cert-bg-dark.png';
+      });
+    }
 
     const adminState = {
       pin: '',
@@ -1078,6 +1367,7 @@
       cancelTargetCode: null,
       previewOrder: null,
       previewTheme: 'dark',
+      previewLang: ADMIN_LANG,
       manual: {
         status: 'PENDING',
         format: 'digital',
@@ -1085,6 +1375,98 @@
         handwriteMode: 'master'
       }
     };
+
+    function applyAdminTranslations() {
+      document.documentElement.lang = ADMIN_LANG === 'ua' ? 'uk' : 'ru';
+      document.title = AT.pageTitle;
+      document.getElementById('pinTitle').textContent = AT.pinTitle;
+      document.getElementById('pinSub').textContent = AT.pinSub;
+      document.getElementById('pinError').textContent = AT.pinError;
+      document.getElementById('pinSubmitBtn').textContent = AT.pinEnter;
+
+      const storeLink = document.getElementById('storefrontLink');
+      storeLink.textContent = AT.storefront;
+      storeLink.href = ADMIN_LANG === 'ua' ? '/?lang=ua' : '/';
+      document.getElementById('refreshBtn').textContent = AT.refresh;
+
+      document.getElementById('kpiRevLabel').textContent = AT.kpiRev;
+      document.getElementById('kpiPaidLabel').textContent = AT.kpiPaid;
+      document.getElementById('kpiPendLabel').textContent = AT.kpiPend;
+      document.getElementById('kpiUsedLabel').textContent = AT.kpiUsed;
+      document.getElementById('searchInput').placeholder = AT.searchPh;
+      document.getElementById('openManualBtn').textContent = AT.addManual;
+
+      document.getElementById('tabAll').textContent = AT.tabAll;
+      document.getElementById('tabPending').textContent = AT.tabPending;
+      document.getElementById('tabPaid').textContent = AT.tabPaid;
+      document.getElementById('tabUsed').textContent = AT.tabUsed;
+      document.getElementById('tabCancelled').textContent = AT.tabCancelled;
+      document.getElementById('hideCancelledLabel').textContent = AT.hideCancelled;
+
+      // Preview Modal
+      document.getElementById('pvThemeDark').textContent = AT.pvDark;
+      document.getElementById('pvThemeLight').textContent = AT.pvLight;
+      document.getElementById('clientMsgLabel').textContent = AT.clientMsgLabel;
+      document.getElementById('shareClientBtn').textContent = AT.btnShareMain;
+      document.getElementById('downloadPngBtn').textContent = AT.btnDownloadPng;
+      document.getElementById('copyClientTextBtn').textContent = AT.btnCopyText;
+
+      // Manual modal
+      document.getElementById('manualModalTitle').textContent = AT.mTitle;
+      document.getElementById('mStatusLabel').textContent = AT.mStatusLabel;
+      document.getElementById('mStatusPending').textContent = AT.mStatusPending;
+      document.getElementById('mStatusPaid').textContent = AT.mStatusPaid;
+      document.getElementById('mPkgLabel').textContent = AT.mPkgLabel;
+      document.getElementById('mCustomSvcLabel').textContent = AT.mCustomSvcLabel;
+      document.getElementById('mCustomServiceName').placeholder = AT.mCustomSvcPh;
+      document.getElementById('mCustomAmtLabel').textContent = AT.mCustomAmtLabel;
+      document.getElementById('mFmtLabel').textContent = AT.mFmtLabel;
+      document.getElementById('mFmtDigital').textContent = AT.mFmtDigital;
+      document.getElementById('mFmtEnvelope').textContent = AT.mFmtEnvelope;
+      document.getElementById('mThemeLabel').textContent = AT.mThemeLabel;
+      document.getElementById('mThemeDark').textContent = AT.mThemeDark;
+      document.getElementById('mThemeLight').textContent = AT.mThemeLight;
+      document.getElementById('mHwLabel').textContent = AT.mHwLabel;
+      document.getElementById('mHwMaster').textContent = AT.mHwMaster;
+      document.getElementById('mHwBlank').textContent = AT.mHwBlank;
+      document.getElementById('mRecLabel').textContent = AT.mRecLabel;
+      document.getElementById('mRecipient').placeholder = AT.mRecPh;
+      document.getElementById('mWishLabel').textContent = AT.mWishLabel;
+      document.getElementById('mWish').placeholder = AT.mWishPh;
+      document.getElementById('mNoteLabel').textContent = AT.mNoteLabel;
+      document.getElementById('mNote').placeholder = AT.mNotePh;
+      document.getElementById('mCreateSubmitBtn').textContent = AT.mCreateBtn;
+
+      const pkgSel = document.getElementById('mPackageSelect');
+      pkgSel.innerHTML = '';
+      AT.mPackages.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.val;
+        opt.textContent = p.label;
+        if (p.selected) opt.selected = true;
+        pkgSel.appendChild(opt);
+      });
+
+      // Cancel modal
+      document.getElementById('cancelDescText').textContent = AT.cancelDesc;
+      document.getElementById('cancelReasonLabel').textContent = AT.cancelReasonLabel;
+      document.getElementById('cancelReasonInput').placeholder = AT.cancelReasonPh;
+      document.getElementById('cancelBackBtn').textContent = AT.cancelBack;
+      document.getElementById('confirmCancelBtn').textContent = AT.cancelConfirm;
+
+      const rWrap = document.getElementById('reasonChipsWrap');
+      rWrap.innerHTML = '';
+      AT.cancelReasons.forEach(reason => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'reason-chip';
+        b.textContent = reason;
+        b.addEventListener('click', () => {
+          document.getElementById('cancelReasonInput').value = reason;
+        });
+        rWrap.appendChild(b);
+      });
+    }
 
     function formatNowLocal() {
       const d = new Date();
@@ -1115,9 +1497,10 @@
       sessionStorage.setItem(PIN_SESSION_KEY, adminState.pin);
       document.getElementById('pinScreen').style.display = 'none';
       document.getElementById('adminApp').style.display = 'block';
-      document.getElementById('modeSubtitle').textContent = CONFIG.API_URL
-        ? 'Синхронизировано с Google Таблицей'
-        : 'Автономный режим (локальная база браузера)';
+      document.getElementById('modeSubtitle').textContent = CONFIG.API_URL ? AT.modeSynced : AT.modeLocal;
+      // Preload cert backgrounds silently
+      loadCertBg('dark');
+      loadCertBg('light');
       loadOrders();
     }
 
@@ -1180,35 +1563,28 @@
       if (filtered.length === 0) {
         listEl.innerHTML = `
           <div class="empty-state">
-            <div style="font-weight:700; font-size:16px; color:var(--ink); margin-bottom:6px;">Заказов пока нет</div>
-            <div style="font-size:13.5px;">Оформите тестовый сертификат на витрине или нажмите «+ Создать вручную» сверху.</div>
+            <div style="font-weight:700; font-size:16px; color:var(--ink); margin-bottom:6px;">${AT.emptyTitle}</div>
+            <div style="font-size:13.5px;">${AT.emptySub}</div>
           </div>
         `;
         return;
       }
-
-      const statusLabels = {
-        PENDING: 'Ожидает оплаты',
-        PAID: 'Оплачен',
-        USED: 'Использован',
-        CANCELLED: 'Аннулирован'
-      };
 
       filtered.forEach(order => {
         const card = document.createElement('div');
         card.className = 'order-card' + (order.status === 'CANCELLED' ? ' is-cancelled' : '');
 
         const formatDetail = order.format === 'envelope'
-          ? (order.handwriteMode === 'blank' ? 'Конверт · пустой бланк' : 'Конверт · подпись мастера')
-          : `Электронный · ${order.theme === 'light' ? 'светлый' : 'тёмный'}`;
+          ? (order.handwriteMode === 'blank' ? AT.fmtEnvBlank : AT.fmtEnvMaster)
+          : (order.theme === 'light' ? AT.fmtDigLight : AT.fmtDigDark);
 
         const dateLine = order.status === 'CANCELLED' && order.cancelledAt
-          ? `Создан: ${order.createdAt} · Аннулирован: ${order.cancelledAt}`
+          ? `${AT.dateCreated}: ${order.createdAt} · ${AT.dateCancelled}: ${order.cancelledAt}`
           : order.status === 'USED' && order.usedAt
-          ? `Оплачен: ${order.paidAt || order.createdAt} · Использован: ${order.usedAt}`
+          ? `${AT.datePaid}: ${order.paidAt || order.createdAt} · ${AT.dateUsed}: ${order.usedAt}`
           : order.paidAt
-          ? `Создан: ${order.createdAt} · Оплачен: ${order.paidAt}`
-          : `Создан: ${order.createdAt}`;
+          ? `${AT.dateCreated}: ${order.createdAt} · ${AT.datePaid}: ${order.paidAt}`
+          : `${AT.dateCreated}: ${order.createdAt}`;
 
         const noteText = String(order.note || '').trim();
 
@@ -1216,22 +1592,22 @@
           <div class="oc-top">
             <div class="oc-left-id">
               <span class="oc-code">#${order.code}</span>
-              <span class="status-pill status-${order.status}">${statusLabels[order.status] || order.status}</span>
+              <span class="status-pill status-${order.status}">${AT.statusLabels[order.status] || order.status}</span>
             </div>
             <div class="oc-amount">${order.amount} ${order.currency || CONFIG.CURRENCY}</div>
           </div>
 
           <div class="oc-compact-grid">
             <div class="oc-field">
-              <span class="lbl">Для кого</span>
+              <span class="lbl">${AT.lblFor}</span>
               <strong>${order.recipientName || '—'}</strong>
             </div>
             <div class="oc-field">
-              <span class="lbl">Формат</span>
+              <span class="lbl">${AT.lblFormat}</span>
               <strong>${formatDetail}</strong>
             </div>
             <div class="oc-field full">
-              <span class="lbl">Услуга / номинал</span>
+              <span class="lbl">${AT.lblService}</span>
               <strong>${order.packageName}</strong>
             </div>
           </div>
@@ -1243,23 +1619,23 @@
           <div class="admin-note-box">
             <div class="note-view-row">
               <div class="note-text ${noteText ? '' : 'empty'}">
-                ${noteText ? `Комментарий: ${noteText}` : 'Нет комментария админа'}
+                ${noteText ? `${AT.notePrefix}: ${noteText}` : AT.noteEmpty}
               </div>
               <button type="button" class="note-edit-btn" data-edit-note="${order.code}">
-                ${noteText ? 'Изменить' : '+ Комментарий'}
+                ${noteText ? AT.noteEdit : AT.noteAdd}
               </button>
             </div>
             <div class="note-edit-form" id="noteForm-${order.code}">
-              <input type="text" class="note-input" id="noteInput-${order.code}" value="${noteText.replace(/"/g, '&quot;')}" placeholder="Скидка, самовывоз, причина отмены..." />
-              <button type="button" class="note-save-btn" data-save-note="${order.code}">Сохранить</button>
+              <input type="text" class="note-input" id="noteInput-${order.code}" value="${noteText.replace(/"/g, '&quot;')}" placeholder="${AT.notePh}" />
+              <button type="button" class="note-save-btn" data-save-note="${order.code}">${AT.noteSave}</button>
             </div>
           </div>
 
           <div class="oc-actions">
-            ${order.status === 'PENDING' ? `<button type="button" class="act-btn confirm" data-action="PAID" data-code="${order.code}">Подтвердить оплату</button>` : ''}
-            ${(order.status === 'PAID' || order.status === 'USED') ? `<button type="button" class="act-btn preview" data-open-preview="${order.code}">Посмотреть макет</button>` : ''}
-            ${order.status === 'PAID' ? `<button type="button" class="act-btn redeem" data-action="USED" data-code="${order.code}">Использован ✓</button>` : ''}
-            ${order.status !== 'CANCELLED' ? `<button type="button" class="act-btn cancel" data-open-cancel="${order.code}">Аннулировать</button>` : ''}
+            ${order.status === 'PENDING' ? `<button type="button" class="act-btn confirm" data-action="PAID" data-code="${order.code}">${AT.btnConfirm}</button>` : ''}
+            ${(order.status === 'PAID' || order.status === 'USED') ? `<button type="button" class="act-btn preview" data-open-preview="${order.code}">${AT.btnPreview}</button>` : ''}
+            ${order.status === 'PAID' ? `<button type="button" class="act-btn redeem" data-action="USED" data-code="${order.code}">${AT.btnUsed}</button>` : ''}
+            ${order.status !== 'CANCELLED' ? `<button type="button" class="act-btn cancel" data-open-cancel="${order.code}">${AT.btnCancel}</button>` : ''}
           </div>
         `;
 
@@ -1290,7 +1666,7 @@
         btn.addEventListener('click', () => {
           const code = btn.dataset.openCancel;
           adminState.cancelTargetCode = code;
-          document.getElementById('cancelModalTitle').textContent = `Аннулировать заказ #${code}`;
+          document.getElementById('cancelModalTitle').textContent = `${AT.cancelTitlePrefix} #${code}`;
           document.getElementById('cancelReasonInput').value = '';
           document.getElementById('cancelModal').classList.add('open');
         });
@@ -1346,7 +1722,7 @@
         if (status === 'CANCELLED') {
           copy.cancelledAt = now;
           if (reason) {
-            copy.note = copy.note ? `${copy.note} | Аннулирован: ${reason}` : `Аннулирован: ${reason}`;
+            copy.note = copy.note ? `${copy.note} | ${AT.cancelNoteTag}: ${reason}` : `${AT.cancelNoteTag}: ${reason}`;
           }
         }
         return copy;
@@ -1385,26 +1761,8 @@
     }
 
     // =========================================================================
-    // ПРЕДПРОСМОТР МАКЕТА, ОТПРАВКА В TELEGRAM И ЭКСПОРТ PNG (1200x750)
+    // ПРЕДПРОСМОТР МАКЕТА И ЭКСПОРТ PNG (1280x720) С ДИЗАЙНЕРСКИМИ ФОНАМИ
     // =========================================================================
-    function buildClientMessage(order) {
-      const currency = order.currency || CONFIG.CURRENCY;
-      const lines = [
-        `Здравствуйте! Ваш подарочный сертификат ${CONFIG.STUDIO_NAME} готов ✨`,
-        ``,
-        `Код сертификата: #${order.code}`,
-        `Для кого: ${order.recipientName || 'Дорогого гостя'}`,
-        `Услуга: ${order.packageName} (${order.amount} ${currency})`,
-        `Срок действия: 3 месяца`
-      ];
-      if (order.giftNote) {
-        lines.push(`Пожелание: «${order.giftNote}»`);
-      }
-      lines.push(``);
-      lines.push(`Для записи просто напишите нам и назовите код #${order.code}. Ждём вас!`);
-      return lines.join('\n');
-    }
-
     function showPreviewToast(msg) {
       const el = document.getElementById('previewToast');
       el.textContent = msg;
@@ -1413,227 +1771,133 @@
       el._timer = setTimeout(() => el.classList.remove('visible'), 3200);
     }
 
-    function updateTelegramShareHref() {
-      const text = document.getElementById('clientMsgBox').value;
-      const encoded = encodeURIComponent(text);
-      document.getElementById('tgClientShareBtn').href = `https://t.me/share/url?url=&text=${encoded}`;
-    }
-
-    function drawPineCorner(ctx, x, y, flipX, strokeColor) {
-      ctx.save();
-      ctx.translate(x, y);
-      if (flipX) ctx.scale(-1, 1);
-
-      ctx.strokeStyle = strokeColor;
-      ctx.fillStyle = strokeColor;
-      ctx.lineCap = 'round';
-
-      // Main diagonal pine stem
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(64, 52, 138, 86);
-      ctx.stroke();
-
-      // Needles along main stem
-      ctx.lineWidth = 1.6;
-      const mainPairs = [
-        [24, 18, 2, 46, 54, 4],
-        [44, 33, 18, 66, 80, 16],
-        [66, 48, 40, 82, 104, 30],
-        [90, 62, 66, 95, 128, 48],
-        [114, 75, 96, 106, 148, 66]
-      ];
-      mainPairs.forEach(([sx, sy, lx, ly, rx, ry]) => {
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.lineTo(lx, ly);
-        ctx.moveTo(sx, sy);
-        ctx.lineTo(rx, ry);
-        ctx.stroke();
-      });
-
-      // Secondary lower vertical pine stem
-      ctx.globalAlpha *= 0.82;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(4, 16);
-      ctx.quadraticCurveTo(28, 72, 44, 148);
-      ctx.stroke();
-
-      ctx.lineWidth = 1.4;
-      const subPairs = [
-        [14, 46, -6, 68, 42, 54],
-        [24, 74, 2, 98, 52, 84],
-        [32, 102, 10, 126, 60, 114],
-        [38, 128, 22, 152, 62, 140]
-      ];
-      subPairs.forEach(([sx, sy, lx, ly, rx, ry]) => {
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.lineTo(lx, ly);
-        ctx.moveTo(sx, sy);
-        ctx.lineTo(rx, ry);
-        ctx.stroke();
-      });
-
-      // Tiny 4-point star accent
-      ctx.beginPath();
-      ctx.moveTo(164, 24);
-      ctx.lineTo(168, 34);
-      ctx.lineTo(178, 38);
-      ctx.lineTo(168, 42);
-      ctx.lineTo(164, 52);
-      ctx.lineTo(160, 42);
-      ctx.lineTo(150, 38);
-      ctx.lineTo(160, 34);
-      ctx.closePath();
-      ctx.fill();
-
-      // Subtle dots
-      ctx.beginPath();
-      ctx.arc(124, 22, 2.6, 0, Math.PI * 2);
-      ctx.arc(76, 128, 2.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    async function renderCertificateCanvas(order, themeOverride) {
+    async function renderCertificateCanvas(order, themeOverride, langOverride) {
       if (document.fonts && document.fonts.ready) {
         try { await document.fonts.ready; } catch (e) {}
       }
 
       const canvas = document.getElementById('previewCanvas');
       const ctx = canvas.getContext('2d');
-      const W = 1200;
-      const H = 750;
-      const isLight = (themeOverride || order.theme) === 'light';
+      const W = 1280;
+      const H = 720;
+      const theme = themeOverride || (order.theme === 'light' ? 'light' : 'dark');
+      const isLight = theme === 'light';
+      const certLang = langOverride || (order.lang === 'ua' ? 'ua' : 'ru');
+      const ct = CERT_I18N[certLang] || CERT_I18N.ru;
 
       ctx.clearRect(0, 0, W, H);
 
-      // Luxury background gradient
-      const grad = ctx.createLinearGradient(0, 0, W, H);
-      if (isLight) {
-        grad.addColorStop(0, '#FDFBF7');
-        grad.addColorStop(1, '#F3EBDC');
+      // Draw designed PNG background (with clean fallback if offline)
+      const bgImg = await loadCertBg(theme);
+      if (bgImg) {
+        ctx.drawImage(bgImg, 0, 0, W, H);
       } else {
-        grad.addColorStop(0, '#24382E');
-        grad.addColorStop(0.6, '#192921');
-        grad.addColorStop(1, '#14211A');
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        if (isLight) {
+          grad.addColorStop(0, '#FDFBF7');
+          grad.addColorStop(1, '#F3EBDC');
+        } else {
+          grad.addColorStop(0, '#24382E');
+          grad.addColorStop(1, '#14211A');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = isLight ? '#B68D54' : 'rgba(226, 195, 139, 0.72)';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
       }
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
-
-      // Soft warm glow at top center
-      const glow = ctx.createRadialGradient(W / 2, 0, 20, W / 2, 120, 580);
-      glow.addColorStop(0, isLight ? 'rgba(182, 141, 84, 0.14)' : 'rgba(232, 207, 160, 0.16)');
-      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, W, H);
-
-      // Pine corner ornaments matching the envelope card
-      ctx.save();
-      ctx.globalAlpha = isLight ? 0.55 : 0.72;
-      drawPineCorner(ctx, 56, 56, false, isLight ? '#B68D54' : '#E2C38B');
-      drawPineCorner(ctx, W - 56, 56, true, isLight ? '#B68D54' : '#E2C38B');
-      ctx.restore();
-
-      // Refined double gold frame
-      ctx.strokeStyle = isLight ? '#B68D54' : 'rgba(226, 195, 139, 0.72)';
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(42, 42, W - 84, H - 84);
-
-      ctx.strokeStyle = isLight ? 'rgba(182, 141, 84, 0.34)' : 'rgba(226, 195, 139, 0.25)';
-      ctx.lineWidth = 1.2;
-      ctx.strokeRect(54, 54, W - 108, H - 108);
 
       const primaryText = isLight ? '#1C231F' : '#F6F2EB';
-      const goldText = isLight ? '#9E763E' : '#E8CFA0';
+      const goldText = isLight ? '#9A723A' : '#E8CFA0';
       const amountColor = isLight ? '#6B1420' : '#E8CFA0';
-      const mutedText = isLight ? '#656D68' : 'rgba(246, 242, 235, 0.72)';
-      const lineColor = isLight ? 'rgba(182, 141, 84, 0.45)' : 'rgba(226, 195, 139, 0.38)';
+      const mutedText = isLight ? '#656D68' : 'rgba(246, 242, 235, 0.76)';
+      const lineColor = isLight ? 'rgba(182, 141, 84, 0.48)' : 'rgba(226, 195, 139, 0.4)';
 
       ctx.textAlign = 'center';
 
       // Kicker
       ctx.fillStyle = goldText;
       ctx.font = '700 17px Manrope, sans-serif';
-      ctx.fillText('П О Д А Р О Ч Н Ы Й   С Е Р Т И Ф И К А Т', W / 2, 124);
+      ctx.fillText(ct.kicker, W / 2, 122);
 
       // Studio Name
       ctx.fillStyle = primaryText;
-      ctx.font = '600 62px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '600 64px "Cormorant Garamond", Georgia, serif';
       ctx.fillText(CONFIG.STUDIO_NAME, W / 2, 194);
 
       // For whom
       ctx.fillStyle = mutedText;
       ctx.font = '600 15px Manrope, sans-serif';
-      ctx.fillText('Д Л Я   К О Г О', W / 2, 260);
+      ctx.fillText(ct.forLabel, W / 2, 256);
 
       ctx.fillStyle = primaryText;
       ctx.font = 'italic 600 60px "Cormorant Garamond", Georgia, serif';
-      const recDisplay = order.handwriteMode === 'blank' ? '______________________' : (order.recipientName || 'Дорогого гостя');
-      ctx.fillText(recDisplay, W / 2, 324);
+      const recDisplay = order.handwriteMode === 'blank' ? '______________________' : (order.recipientName || ct.defaultGuest);
+      ctx.fillText(recDisplay, W / 2, 320);
 
-      // Hairline editorial dividers around service + amount (no boxy rectangle)
+      // Hairline editorial dividers around service + amount
       ctx.strokeStyle = lineColor;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(270, 366);
-      ctx.lineTo(W - 270, 366);
-      ctx.moveTo(270, 492);
-      ctx.lineTo(W - 270, 492);
+      ctx.moveTo(310, 358);
+      ctx.lineTo(W - 310, 358);
+      ctx.moveTo(310, 482);
+      ctx.lineTo(W - 310, 482);
       ctx.stroke();
 
       ctx.fillStyle = primaryText;
       ctx.font = '600 28px Manrope, sans-serif';
-      ctx.fillText(order.packageName, W / 2, 416);
+      ctx.fillText(order.packageName, W / 2, 408);
 
       ctx.fillStyle = amountColor;
       ctx.font = '700 48px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(`${order.amount} ${order.currency || CONFIG.CURRENCY}`, W / 2, 470);
+      ctx.fillText(`${order.amount} ${order.currency || CONFIG.CURRENCY}`, W / 2, 462);
 
       // Wish line
       if (order.giftNote) {
         ctx.fillStyle = primaryText;
         ctx.font = 'italic 500 34px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText(`«${order.giftNote}»`, W / 2, 558);
+        ctx.fillText(`«${order.giftNote}»`, W / 2, 542);
       }
 
-      // Footer bar with real order code
-      ctx.strokeStyle = isLight ? 'rgba(182, 141, 84, 0.3)' : 'rgba(226, 195, 139, 0.24)';
+      // Footer bar inside the gold frame with real order code
+      ctx.strokeStyle = isLight ? 'rgba(182, 141, 84, 0.34)' : 'rgba(226, 195, 139, 0.28)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(96, 622);
-      ctx.lineTo(W - 96, 622);
+      ctx.moveTo(126, 594);
+      ctx.lineTo(W - 126, 594);
       ctx.stroke();
 
       ctx.textAlign = 'left';
       ctx.fillStyle = mutedText;
-      ctx.font = '500 20px Manrope, sans-serif';
-      ctx.fillText(`Действует 3 месяца · ${CONFIG.INSTAGRAM}`, 96, 666);
+      ctx.font = '500 19px Manrope, sans-serif';
+      ctx.fillText(`${ct.validity} · ${CONFIG.INSTAGRAM}`, 126, 636);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = goldText;
-      ctx.font = '700 22px Manrope, sans-serif';
-      ctx.fillText(`КОД СЕРТИФИКАТА: #${order.code}`, W - 96, 666);
+      ctx.font = '700 21px Manrope, sans-serif';
+      ctx.fillText(`${ct.codeLabel}: #${order.code}`, W - 126, 636);
     }
 
     async function openPreviewModal(order) {
       adminState.previewOrder = order;
       adminState.previewTheme = order.theme === 'light' ? 'light' : 'dark';
+      adminState.previewLang = order.lang === 'ua' ? 'ua' : (order.lang === 'ru' ? 'ru' : ADMIN_LANG);
 
-      document.getElementById('previewModalTitle').textContent = `Сертификат #${order.code}`;
-      document.getElementById('pvThemeDark').classList.toggle('active', adminState.previewTheme === 'dark');
-      document.getElementById('pvThemeLight').classList.toggle('active', adminState.previewTheme === 'light');
+      document.getElementById('previewModalTitle').textContent = `${AT.pvModalPrefix} #${order.code}`;
+      syncPreviewControls();
       document.getElementById('previewToast').classList.remove('visible');
 
-      document.getElementById('clientMsgBox').value = buildClientMessage(order);
-      updateTelegramShareHref();
-
+      document.getElementById('clientMsgBox').value = CERT_I18N[adminState.previewLang].buildMsg(order);
       document.getElementById('previewModal').classList.add('open');
-      await renderCertificateCanvas(order, adminState.previewTheme);
+      await renderCertificateCanvas(order, adminState.previewTheme, adminState.previewLang);
+    }
+
+    function syncPreviewControls() {
+      document.getElementById('pvThemeDark').classList.toggle('active', adminState.previewTheme === 'dark');
+      document.getElementById('pvThemeLight').classList.toggle('active', adminState.previewTheme === 'light');
+      document.getElementById('pvLangRu').classList.toggle('active', adminState.previewLang === 'ru');
+      document.getElementById('pvLangUa').classList.toggle('active', adminState.previewLang === 'ua');
     }
 
     function triggerDownloadPng() {
@@ -1659,7 +1923,7 @@
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({
             files: [file],
-            title: `Сертификат ${CONFIG.STUDIO_NAME} #${order.code}`,
+            title: `${AT.pvModalPrefix} ${CONFIG.STUDIO_NAME} #${order.code}`,
             text: text
           });
           return;
@@ -1668,18 +1932,19 @@
         if (err && err.name === 'AbortError') return;
       }
 
-      // Fallback for desktop browsers: copy text + download PNG
       try {
         await navigator.clipboard.writeText(text);
       } catch (e) {}
       triggerDownloadPng();
-      showPreviewToast('PNG скачан, а текст скопирован — просто вставьте в чат клиенту');
+      showPreviewToast(AT.toastDesktopShare);
     }
 
     // =========================================================================
     // ИНИЦИАЛИЗАЦИЯ
     // =========================================================================
     function initAdmin() {
+      applyAdminTranslations();
+
       const savedPin = sessionStorage.getItem(PIN_SESSION_KEY);
       if (savedPin === CONFIG.ADMIN_PIN) {
         unlockAdmin(savedPin);
@@ -1714,31 +1979,41 @@
         renderDashboard();
       });
 
-      // Preview Modal controls
+      // Preview Modal controls: theme & cert language
       document.querySelectorAll('[data-pvtheme]').forEach(btn => {
         btn.addEventListener('click', async () => {
           adminState.previewTheme = btn.dataset.pvtheme;
-          document.getElementById('pvThemeDark').classList.toggle('active', adminState.previewTheme === 'dark');
-          document.getElementById('pvThemeLight').classList.toggle('active', adminState.previewTheme === 'light');
+          syncPreviewControls();
           if (adminState.previewOrder) {
-            await renderCertificateCanvas(adminState.previewOrder, adminState.previewTheme);
+            await renderCertificateCanvas(adminState.previewOrder, adminState.previewTheme, adminState.previewLang);
           }
         });
       });
 
-      document.getElementById('clientMsgBox').addEventListener('input', updateTelegramShareHref);
+      document.querySelectorAll('[data-pvlang]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          adminState.previewLang = btn.dataset.pvlang;
+          syncPreviewControls();
+          if (adminState.previewOrder) {
+            document.getElementById('clientMsgBox').value = CERT_I18N[adminState.previewLang].buildMsg(adminState.previewOrder);
+            await renderCertificateCanvas(adminState.previewOrder, adminState.previewTheme, adminState.previewLang);
+          }
+        });
+      });
+
+      // Exactly 3 buttons in Preview Modal
       document.getElementById('shareClientBtn').addEventListener('click', shareCertificateWithClient);
       document.getElementById('downloadPngBtn').addEventListener('click', () => {
         triggerDownloadPng();
-        showPreviewToast('Файл PNG сохранён');
+        showPreviewToast(AT.toastPngSaved);
       });
       document.getElementById('copyClientTextBtn').addEventListener('click', async () => {
         const text = document.getElementById('clientMsgBox').value;
         try {
           await navigator.clipboard.writeText(text);
-          showPreviewToast('Текст скопирован ✓');
+          showPreviewToast(AT.toastTextCopied);
         } catch (e) {
-          showPreviewToast('Выделите и скопируйте текст вручную');
+          showPreviewToast(AT.toastCopyFallback);
         }
       });
 
@@ -1754,7 +2029,8 @@
         document.getElementById('mFmtEnvelope').classList.remove('active');
         document.getElementById('mThemeField').style.display = 'block';
         document.getElementById('mHwField').style.display = 'none';
-        document.getElementById('mPackageSelect').value = 'SPA-ритуал «Перезагрузка»|120';
+        const defaultOpt = AT.mPackages.find(p => p.selected) || AT.mPackages[0];
+        document.getElementById('mPackageSelect').value = defaultOpt.val;
         document.getElementById('mCustomServiceNameField').style.display = 'none';
         document.getElementById('mCustomAmountField').style.display = 'none';
         document.getElementById('mCustomServiceName').value = '';
@@ -1813,7 +2089,7 @@
         let amount = 0;
 
         if (sel[1] === 'custom_service') {
-          pkgName = document.getElementById('mCustomServiceName').value.trim() || 'Индивидуальный SPA-комплекс';
+          pkgName = document.getElementById('mCustomServiceName').value.trim() || AT.defaultCustomSvc;
           amount = Number(document.getElementById('mCustomAmount').value) || 100;
         } else if (sel[1] === 'custom') {
           amount = Number(document.getElementById('mCustomAmount').value) || 100;
@@ -1823,7 +2099,7 @@
 
         const isBlank = adminState.manual.format === 'envelope' && adminState.manual.handwriteMode === 'blank';
         const rawRec = document.getElementById('mRecipient').value.trim().replace(/^для\s+/i, '').trim();
-        const recipientName = rawRec || (isBlank ? 'Пустой бланк' : 'Без имени');
+        const recipientName = rawRec || (isBlank ? AT.blankName : AT.noName);
         const giftNote = document.getElementById('mWish').value.trim();
         const note = document.getElementById('mNote').value.trim();
 
@@ -1837,6 +2113,7 @@
           format: adminState.manual.format,
           theme: adminState.manual.theme,
           handwriteMode: adminState.manual.handwriteMode,
+          lang: ADMIN_LANG,
           recipientName: recipientName,
           giftNote: giftNote,
           note: note
@@ -1869,6 +2146,7 @@
           format: payload.format,
           theme: payload.theme,
           handwriteMode: payload.handwriteMode,
+          lang: ADMIN_LANG,
           giftNote: payload.giftNote,
           createdAt: now,
           paidAt: payload.status === 'PAID' ? now : '',
@@ -1882,13 +2160,7 @@
         renderDashboard();
       });
 
-      // Cancel modal
-      document.querySelectorAll('.reason-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          document.getElementById('cancelReasonInput').value = chip.dataset.reason;
-        });
-      });
-
+      // Cancel modal confirm
       document.getElementById('confirmCancelBtn').addEventListener('click', async () => {
         const code = adminState.cancelTargetCode;
         const reason = document.getElementById('cancelReasonInput').value.trim();
