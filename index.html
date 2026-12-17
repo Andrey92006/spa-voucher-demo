@@ -1593,7 +1593,8 @@
     // КОНФИГУРАЦИЯ СТУДИИ (меняется за 1 минуту под любого клиента)
     // =========================================================================
     const CONFIG = {
-      API_URL: 'https://script.google.com/macros/s/AKfycby28ICG89IocWCt5O009oNzR_TPElD6BEmT3Sdp-AHJkDkUmJwiyu6U6oC_KcKh_lg1/exec',
+      API_URL_RU: '', // Ссылка на русскую Google Таблицу (/exec)
+      API_URL_UA: '', // Посилання на українську Google Таблицю (/exec)
       STUDIO_NAME: 'Atelier Body & SPA',
       INSTAGRAM: '@atelier.body.spa',
       CURRENCY: '€',
@@ -1835,8 +1836,12 @@
     const LANG = (urlParams.get('lang') || '').toLowerCase() === 'ua' ? 'ua' : 'ru';
     const T = I18N[LANG];
 
-    const LOCAL_ORDERS_KEY = 'atelier_spa_orders_v2';
-    const LAST_ORDER_KEY = 'atelier_spa_last_order_v2';
+    const LOCAL_ORDERS_KEY = LANG === 'ua' ? 'atelier_spa_orders_ua_v2' : 'atelier_spa_orders_ru_v2';
+    const LAST_ORDER_KEY = LANG === 'ua' ? 'atelier_spa_last_order_ua_v2' : 'atelier_spa_last_order_ru_v2';
+
+    function getApiUrl() {
+      return LANG === 'ua' ? CONFIG.API_URL_UA : CONFIG.API_URL_RU;
+    }
 
     const state = {
       selectedPackageId: 'reboot',
@@ -1847,6 +1852,7 @@
       recipientName: '',
       giftNote: '',
       currentOrder: null,
+      orderCommitted: false,
       lastMessengerText: ''
     };
 
@@ -2124,7 +2130,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    async function handleCreateOrder() {
+    function handleCreateOrder() {
       showError('');
       const pkg = getSelectedPackage();
       const amount = getActiveAmount();
@@ -2145,75 +2151,83 @@
         return;
       }
 
-      const submitBtn = document.getElementById('submitOrderBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = T.submittingBtn;
+      // Переиспользуем код, если клиент просто вернулся поправить данные до отправки чека
+      const code = (state.currentOrder && !state.orderCommitted && state.currentOrder.code)
+        ? state.currentOrder.code
+        : String(Math.floor(1000 + Math.random() * 9000));
 
-      const payload = {
-        action: 'createOrder',
+      const formatLabel = isEnvelope
+        ? (LANG === 'ua' ? 'У конверті' : 'В конверте')
+        : (LANG === 'ua' ? 'Електронний' : 'Электронный');
+      const detailLabel = isEnvelope
+        ? (isBlankEnvelope
+            ? (LANG === 'ua' ? 'Порожній бланк (підпише клієнт)' : 'Пустой бланк (подпишет клиент)')
+            : (LANG === 'ua' ? 'Підписати від руки майстром' : 'Подписать от руки мастером'))
+        : (state.theme === 'light'
+            ? (LANG === 'ua' ? 'Світлий макет' : 'Светлый макет')
+            : (LANG === 'ua' ? 'Темний макет' : 'Тёмный макет'));
+
+      const draftOrder = {
+        code: code,
+        status: 'PENDING',
         recipientName: cleanedName,
         giftNote: wishClean,
         packageName: pkg.name,
         amount: amount,
         currency: CONFIG.CURRENCY,
         format: state.format,
+        formatLabel: formatLabel,
+        detailLabel: detailLabel,
         theme: state.theme,
         handwriteMode: state.handwriteMode,
-        lang: LANG
+        lang: LANG,
+        createdAt: formatNowLocal(),
+        paidAt: '',
+        usedAt: '',
+        cancelledAt: '',
+        note: ''
       };
 
-      let createdOrder = null;
+      state.currentOrder = draftOrder;
+      state.orderCommitted = false;
+      openPaymentScreen(draftOrder);
+    }
 
-      try {
-        if (CONFIG.API_URL) {
-          const resp = await fetch(CONFIG.API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-          const data = await resp.json();
-          if (data && data.ok && data.order) {
-            createdOrder = { ...data.order, lang: LANG };
-          } else {
-            throw new Error((data && data.error) || 'Server error');
-          }
-        } else {
-          const randomCode = String(Math.floor(1000 + Math.random() * 9000));
-          const formatLabel = isEnvelope ? 'В конверте' : 'Электронный';
-          const detailLabel = isEnvelope
-            ? (isBlankEnvelope ? 'Пустой бланк (подпишет клиент)' : 'Подписать от руки мастером')
-            : (state.theme === 'light' ? 'Светлый макет' : 'Тёмный макет');
+    function commitOrderToBackend(channel) {
+      if (!state.currentOrder || state.orderCommitted) return;
+      state.orderCommitted = true;
 
-          createdOrder = {
-            code: randomCode,
-            status: 'PENDING',
-            recipientName: cleanedName,
-            giftNote: wishClean,
-            packageName: pkg.name,
-            amount: amount,
-            currency: CONFIG.CURRENCY,
-            format: state.format,
-            formatLabel: formatLabel,
-            detailLabel: detailLabel,
-            theme: state.theme,
-            handwriteMode: state.handwriteMode,
-            lang: LANG,
-            createdAt: formatNowLocal(),
-            paidAt: '',
-            usedAt: '',
-            cancelledAt: '',
-            note: ''
-          };
-          saveLocalOrder(createdOrder);
-        }
+      const sourceNote = LANG === 'ua'
+        ? (channel === 'whatsapp' ? 'Сайт · чек у WhatsApp' : 'Сайт · чек у Telegram')
+        : (channel === 'whatsapp' ? 'Сайт · чек в WhatsApp' : 'Сайт · чек в Telegram');
 
-        state.currentOrder = createdOrder;
-        openPaymentScreen(createdOrder);
-      } catch (err) {
-        showError(T.errServer);
-      } finally {
-        submitBtn.disabled = false;
-        updateUI();
+      const orderToSave = { ...state.currentOrder, note: sourceNote };
+      state.currentOrder = orderToSave;
+
+      const apiUrl = getApiUrl();
+      if (apiUrl) {
+        const payload = {
+          action: 'createOrder',
+          code: orderToSave.code,
+          recipientName: orderToSave.recipientName,
+          giftNote: orderToSave.giftNote,
+          packageName: orderToSave.packageName,
+          amount: orderToSave.amount,
+          currency: orderToSave.currency,
+          format: orderToSave.format,
+          theme: orderToSave.theme,
+          handwriteMode: orderToSave.handwriteMode,
+          lang: LANG,
+          note: sourceNote
+        };
+        fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      } else {
+        saveLocalOrder(orderToSave);
       }
     }
 
@@ -2255,7 +2269,8 @@
       switchView('payment');
     }
 
-    function handleMessengerClick() {
+    function handleMessengerClick(channel) {
+      commitOrderToBackend(channel);
       if (state.lastMessengerText) {
         copyToClipboard(state.lastMessengerText);
       }
@@ -2335,8 +2350,8 @@
         switchView('order');
       });
 
-      document.getElementById('waSendBtn').addEventListener('click', handleMessengerClick);
-      document.getElementById('tgSendBtn').addEventListener('click', handleMessengerClick);
+      document.getElementById('waSendBtn').addEventListener('click', () => handleMessengerClick('whatsapp'));
+      document.getElementById('tgSendBtn').addEventListener('click', () => handleMessengerClick('telegram'));
 
       document.getElementById('tyCopyMsgBtn').addEventListener('click', async () => {
         const btn = document.getElementById('tyCopyMsgBtn');
@@ -2352,6 +2367,8 @@
       document.getElementById('tyNewOrderBtn').addEventListener('click', () => {
         state.recipientName = '';
         state.giftNote = '';
+        state.currentOrder = null;
+        state.orderCommitted = false;
         document.getElementById('recipientInput').value = '';
         document.getElementById('wishInput').value = '';
         document.getElementById('wishCounter').textContent = '0 / 90';

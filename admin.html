@@ -1074,7 +1074,8 @@
 
   <script>
     const CONFIG = {
-      API_URL: 'https://script.google.com/macros/s/AKfycby28ICG89IocWCt5O009oNzR_TPElD6BEmT3Sdp-AHJkDkUmJwiyu6U6oC_KcKh_lg1/exec',
+      API_URL_RU: '', // Ссылка на русскую Google Таблицу (/exec)
+      API_URL_UA: '', // Посилання на українську Google Таблицю (/exec)
       ADMIN_PIN: '1234',
       STUDIO_NAME: 'Atelier Body & SPA',
       INSTAGRAM: '@atelier.body.spa',
@@ -1336,8 +1337,12 @@
     const ADMIN_LANG = (urlParams.get('lang') || '').toLowerCase() === 'ua' ? 'ua' : 'ru';
     const AT = ADMIN_I18N[ADMIN_LANG];
 
-    const LOCAL_ORDERS_KEY = 'atelier_spa_orders_v2';
+    const LOCAL_ORDERS_KEY = ADMIN_LANG === 'ua' ? 'atelier_spa_orders_ua_v2' : 'atelier_spa_orders_ru_v2';
     const PIN_SESSION_KEY = 'atelier_spa_admin_pin_ok';
+
+    function getApiUrl() {
+      return ADMIN_LANG === 'ua' ? CONFIG.API_URL_UA : CONFIG.API_URL_RU;
+    }
 
     // Cached certificate PNG backgrounds
     const certBgCache = { dark: null, light: null };
@@ -1497,7 +1502,7 @@
       sessionStorage.setItem(PIN_SESSION_KEY, adminState.pin);
       document.getElementById('pinScreen').style.display = 'none';
       document.getElementById('adminApp').style.display = 'block';
-      document.getElementById('modeSubtitle').textContent = CONFIG.API_URL ? AT.modeSynced : AT.modeLocal;
+      document.getElementById('modeSubtitle').textContent = getApiUrl() ? AT.modeSynced : AT.modeLocal;
       // Preload cert backgrounds silently
       loadCertBg('dark');
       loadCertBg('light');
@@ -1505,9 +1510,9 @@
     }
 
     async function loadOrders() {
-      if (CONFIG.API_URL) {
+      if (getApiUrl()) {
         try {
-          const resp = await fetch(CONFIG.API_URL, {
+          const resp = await fetch(getApiUrl(), {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({ action: 'getOrders', pin: adminState.pin })
@@ -1693,9 +1698,9 @@
     }
 
     async function updateOrderStatus(code, status, reason) {
-      if (CONFIG.API_URL) {
+      if (getApiUrl()) {
         try {
-          await fetch(CONFIG.API_URL, {
+          await fetch(getApiUrl(), {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
@@ -1733,9 +1738,9 @@
     }
 
     async function saveOrderNote(code, note) {
-      if (CONFIG.API_URL) {
+      if (getApiUrl()) {
         try {
-          await fetch(CONFIG.API_URL, {
+          await fetch(getApiUrl(), {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
@@ -2101,7 +2106,7 @@
         const rawRec = document.getElementById('mRecipient').value.trim().replace(/^для\s+/i, '').trim();
         const recipientName = rawRec || (isBlank ? AT.blankName : AT.noName);
         const giftNote = document.getElementById('mWish').value.trim();
-        const note = document.getElementById('mNote').value.trim();
+        const note = document.getElementById('mNote').value.trim() || (ADMIN_LANG === 'ua' ? 'Створено вручну' : 'Создан вручную');
 
         const payload = {
           action: 'manualCreate',
@@ -2121,9 +2126,9 @@
 
         document.getElementById('manualModal').classList.remove('open');
 
-        if (CONFIG.API_URL) {
+        if (getApiUrl()) {
           try {
-            await fetch(CONFIG.API_URL, {
+            await fetch(getApiUrl(), {
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(payload)
