@@ -1287,8 +1287,8 @@
     // Texts rendered inside the PNG certificate & client message (switchable RU / UA)
     const CERT_I18N = {
       ru: {
-        kicker: 'П О Д А Р О Ч Н Ы Й   С Е Р Т И Ф И К А Т',
-        forLabel: 'Д Л Я   К О Г О',
+        kicker: 'ПОДАРОЧНЫЙ СЕРТИФИКАТ',
+        forLabel: 'ДЛЯ КОГО',
         defaultGuest: 'Дорогого гостя',
         validity: 'Действует 3 месяца',
         codeLabel: 'КОД СЕРТИФИКАТА',
@@ -1309,8 +1309,8 @@
         }
       },
       ua: {
-        kicker: 'П О Д А Р У Н К О В И Й   С Е Р Т И Ф І К А Т',
-        forLabel: 'Д Л Я   К О Г О',
+        kicker: 'ПОДАРУНКОВИЙ СЕРТИФІКАТ',
+        forLabel: 'ДЛЯ КОГО',
         defaultGuest: 'Дорогого гостя',
         validity: 'Діє 3 місяці',
         codeLabel: 'КОД СЕРТИФІКАТА',
@@ -1815,68 +1815,68 @@
 
       ctx.textAlign = 'center';
 
-      // Kicker
+      // Kicker (strictly clear of top pine sprigs on both dark & light PNGs)
       ctx.fillStyle = goldText;
-      ctx.font = '700 17px Manrope, sans-serif';
-      ctx.fillText(ct.kicker, W / 2, 122);
+      ctx.font = '700 15px Manrope, sans-serif';
+      ctx.fillText(ct.kicker, W / 2, 126);
 
       // Studio Name
       ctx.fillStyle = primaryText;
-      ctx.font = '600 64px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '600 60px "Cormorant Garamond", Georgia, serif';
       ctx.fillText(CONFIG.STUDIO_NAME, W / 2, 194);
 
       // For whom
       ctx.fillStyle = mutedText;
-      ctx.font = '600 15px Manrope, sans-serif';
-      ctx.fillText(ct.forLabel, W / 2, 256);
+      ctx.font = '600 14px Manrope, sans-serif';
+      ctx.fillText(ct.forLabel, W / 2, 252);
 
       ctx.fillStyle = primaryText;
-      ctx.font = 'italic 600 60px "Cormorant Garamond", Georgia, serif';
+      ctx.font = 'italic 600 58px "Cormorant Garamond", Georgia, serif';
       const recDisplay = order.handwriteMode === 'blank' ? '______________________' : (order.recipientName || ct.defaultGuest);
-      ctx.fillText(recDisplay, W / 2, 320);
+      ctx.fillText(recDisplay, W / 2, 312);
 
       // Hairline editorial dividers around service + amount
       ctx.strokeStyle = lineColor;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(310, 358);
-      ctx.lineTo(W - 310, 358);
-      ctx.moveTo(310, 482);
-      ctx.lineTo(W - 310, 482);
+      ctx.moveTo(330, 352);
+      ctx.lineTo(W - 330, 352);
+      ctx.moveTo(330, 474);
+      ctx.lineTo(W - 330, 474);
       ctx.stroke();
 
       ctx.fillStyle = primaryText;
-      ctx.font = '600 28px Manrope, sans-serif';
-      ctx.fillText(order.packageName, W / 2, 408);
+      ctx.font = '600 27px Manrope, sans-serif';
+      ctx.fillText(order.packageName, W / 2, 400);
 
       ctx.fillStyle = amountColor;
-      ctx.font = '700 48px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(`${order.amount} ${order.currency || CONFIG.CURRENCY}`, W / 2, 462);
+      ctx.font = '700 46px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(`${order.amount} ${order.currency || CONFIG.CURRENCY}`, W / 2, 452);
 
       // Wish line
       if (order.giftNote) {
         ctx.fillStyle = primaryText;
-        ctx.font = 'italic 500 34px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText(`«${order.giftNote}»`, W / 2, 542);
+        ctx.font = 'italic 500 32px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(`«${order.giftNote}»`, W / 2, 530);
       }
 
-      // Footer bar inside the gold frame with real order code
-      ctx.strokeStyle = isLight ? 'rgba(182, 141, 84, 0.34)' : 'rgba(226, 195, 139, 0.28)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(126, 594);
-      ctx.lineTo(W - 126, 594);
-      ctx.stroke();
+      // Clean centered single-line metadata footer (no redundant horizontal bar, zero overlap with frame/sprigs)
+      const leftMeta = `${ct.validity}  ·  ${CONFIG.INSTAGRAM}  ·  `;
+      const rightCode = `${ct.codeLabel}: #${order.code}`;
+      ctx.font = '500 18px Manrope, sans-serif';
+      const wLeft = ctx.measureText(leftMeta).width;
+      ctx.font = '700 18px Manrope, sans-serif';
+      const wRight = ctx.measureText(rightCode).width;
+      const startX = (W - (wLeft + wRight)) / 2;
 
       ctx.textAlign = 'left';
       ctx.fillStyle = mutedText;
-      ctx.font = '500 19px Manrope, sans-serif';
-      ctx.fillText(`${ct.validity} · ${CONFIG.INSTAGRAM}`, 126, 636);
+      ctx.font = '500 18px Manrope, sans-serif';
+      ctx.fillText(leftMeta, startX, 616);
 
-      ctx.textAlign = 'right';
       ctx.fillStyle = goldText;
-      ctx.font = '700 21px Manrope, sans-serif';
-      ctx.fillText(`${ct.codeLabel}: #${order.code}`, W - 126, 636);
+      ctx.font = '700 18px Manrope, sans-serif';
+      ctx.fillText(rightCode, startX + wLeft, 616);
     }
 
     async function openPreviewModal(order) {

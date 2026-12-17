@@ -55,12 +55,6 @@
       position: relative;
     }
 
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
     /* ================= HERO SECTION ================= */
     .hero {
       background:
@@ -169,14 +163,6 @@
       margin: 0 auto;
     }
 
-    .order-layout {
-      display: block;
-    }
-
-    .order-right {
-      margin-top: 0;
-    }
-
     .section-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -217,8 +203,8 @@
 
     /* ================= SERVICE CARDS ================= */
     .package-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 10px;
     }
 
@@ -298,7 +284,7 @@
     }
 
     .custom-nominal-box {
-      margin-top: 10px;
+      margin-top: 12px;
       padding: 14px;
       border: 1px dashed var(--burgundy-border);
       border-radius: var(--radius-md);
@@ -336,12 +322,39 @@
       color: #F6F2EB;
     }
 
-    /* ================= FORM FIELDS ================= */
-    .field-group {
-      margin-bottom: 15px;
+    /* ================= STEP 2 BODY (REORDERABLE ON DESKTOP) ================= */
+    .step2-body {
+      display: flex;
+      flex-direction: column;
     }
 
-    .field-group:last-child {
+    .step2-inputs {
+      order: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .step2-inputs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .step2-preview-wrap {
+      order: 2;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .step2-cta-wrap {
+      order: 3;
+      margin-top: 16px;
+    }
+
+    /* ================= FORM FIELDS ================= */
+    .field-group {
       margin-bottom: 0;
     }
 
@@ -511,16 +524,7 @@
       color: var(--burgundy);
     }
 
-    /* ================= LIVE CERTIFICATE PREVIEW (REAL DESIGNED PNG BACKGROUNDS) ================= */
-    .preview-card-shell {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 24px rgba(28, 35, 31, 0.035);
-    }
-
+    /* ================= LIVE CERTIFICATE PREVIEW (EXACT 16:9 SAFE MARGINS) ================= */
     .preview-top-row {
       display: flex;
       justify-content: space-between;
@@ -544,50 +548,59 @@
 
     .cert-card {
       position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      container-type: inline-size;
       border-radius: 14px;
-      min-height: 236px;
       overflow: hidden;
       background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
       transition: color 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 14px 30px rgba(22, 32, 26, 0.22);
-      display: flex;
-      flex-direction: column;
+      box-shadow: 0 14px 32px rgba(22, 32, 26, 0.22);
     }
 
-    /* Signature Deep Forest Theme using designed PNG */
     .cert-card.theme-dark {
       background-color: #1E3128;
       background-image: url('cert-bg-dark.png');
       color: #F6F2EB;
     }
 
-    /* Warm Ivory Theme using designed PNG */
     .cert-card.theme-light {
       background-color: #FAF6EE;
       background-image: url('cert-bg-light.png');
       color: #1C231F;
-      box-shadow: 0 10px 24px rgba(28, 35, 31, 0.11);
+      box-shadow: 0 12px 26px rgba(28, 35, 31, 0.11);
     }
 
+    /* Strict safe zone inside inner gold frame & away from pine branches */
     .cert-content-layer {
-      position: relative;
+      position: absolute;
+      inset: 0;
       z-index: 3;
-      flex: 1;
-      padding: 22px 26px 18px;
-      display: grid;
-      grid-template-rows: auto auto auto auto minmax(20px, auto) auto;
-      gap: 5px;
+      padding: 8.8% 15% 6.6%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
       text-align: center;
     }
 
+    .cert-head-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 100%;
+    }
+
     .cert-kicker {
-      font-size: 8.5px;
+      font-size: 8px;
+      font-size: clamp(6.8px, 1.32cqw, 11.5px);
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.19em;
       text-transform: uppercase;
       color: var(--gold-light);
+      line-height: 1.2;
     }
 
     .cert-card.theme-light .cert-kicker {
@@ -596,32 +609,48 @@
 
     .cert-brand {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
+      font-size: 20px;
+      font-size: clamp(16px, 4.3cqw, 33px);
       font-weight: 600;
-      line-height: 1.05;
+      line-height: 1.08;
       letter-spacing: 0.015em;
-      margin-top: -1px;
+      margin-top: 0.4cqw;
+    }
+
+    .cert-mid-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9cqw;
     }
 
     .cert-for-block {
-      margin-top: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .cert-for-label {
-      font-size: 8.5px;
-      letter-spacing: 0.18em;
+      font-size: 7px;
+      font-size: clamp(6px, 1.12cqw, 9.5px);
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      opacity: 0.7;
-      margin-bottom: 1px;
+      opacity: 0.68;
+      line-height: 1.2;
     }
 
     .cert-recipient {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
+      font-size: 19px;
+      font-size: clamp(15px, 4cqw, 31px);
       font-weight: 600;
       font-style: italic;
       line-height: 1.12;
-      word-break: break-word;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .cert-recipient.placeholder-state {
@@ -629,30 +658,34 @@
     }
 
     .cert-service-block {
-      margin: 4px auto 2px;
-      padding: 7px 6px;
-      width: 82%;
+      padding: 1.1cqw 1.6cqw;
+      width: 78%;
       border-top: 1px solid rgba(212, 179, 120, 0.42);
       border-bottom: 1px solid rgba(212, 179, 120, 0.42);
     }
 
     .cert-card.theme-light .cert-service-block {
-      border-color: rgba(182, 141, 84, 0.45);
+      border-color: rgba(182, 141, 84, 0.46);
     }
 
     .cert-service-name {
-      font-size: 12.5px;
+      font-size: 10.5px;
+      font-size: clamp(8.5px, 2cqw, 15.5px);
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .cert-amount {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 23px;
+      font-size: 18px;
+      font-size: clamp(14.5px, 3.6cqw, 28px);
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.08;
       color: var(--gold-light);
-      margin-top: 2px;
+      margin-top: 0.3cqw;
       letter-spacing: 0.02em;
     }
 
@@ -663,36 +696,38 @@
     .cert-wish {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-size: 15.5px;
-      line-height: 1.25;
+      font-size: 11px;
+      font-size: clamp(9px, 2.1cqw, 16.5px);
+      line-height: 1.2;
       opacity: 0.92;
-      padding: 2px 10px 0;
-      word-break: break-word;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-height: 2.5cqw;
     }
 
-    .cert-footer-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding-top: 6px;
-      margin-top: 2px;
-      border-top: 1px solid rgba(212, 179, 120, 0.28);
-      font-size: 9px;
-      opacity: 0.85;
+    /* Refined, clean single centered footer line — NO extra horizontal bar, ZERO frame overlap */
+    .cert-footer-line {
+      font-size: 8px;
+      font-size: clamp(6.6px, 1.35cqw, 10.5px);
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+      opacity: 0.84;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .cert-code-pill {
-      letter-spacing: 0.07em;
+    .cert-code-accent {
       font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--gold-light);
     }
 
-    .cert-card.theme-light .cert-code-pill {
+    .cert-card.theme-light .cert-code-accent {
       color: #9A723A;
     }
 
@@ -706,14 +741,14 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 28px;
+      gap: 24px;
       transform: rotate(-22deg);
-      opacity: 0.1;
+      opacity: 0.095;
       user-select: none;
     }
 
     .cert-watermark span {
-      font-size: 11px;
+      font-size: clamp(9px, 2.1cqw, 14px);
       font-weight: 700;
       letter-spacing: 0.28em;
       white-space: nowrap;
@@ -785,7 +820,6 @@
       cursor: pointer;
       transition: background-color 0.16s ease, transform 0.1s ease;
       box-shadow: 0 8px 20px rgba(107, 20, 32, 0.22);
-      margin-top: 4px;
     }
 
     .btn-primary:hover {
@@ -1127,103 +1161,113 @@
       user-select: none;
     }
 
-    /* ================= DESKTOP / LAPTOP ADAPTATION ================= */
+    /* ================= DESKTOP / LAPTOP ADAPTATION (BALANCED, ZERO EMPTY VOID) ================= */
     @media (min-width: 900px) {
       .hero {
-        padding: 22px 32px 0;
+        padding: 24px 36px 0;
         text-align: left;
       }
 
       .hero-inner {
-        max-width: 1040px;
+        max-width: 1100px;
       }
 
       .brand-bar {
         text-align: center;
         padding-bottom: 16px;
+        font-size: 12px;
       }
 
       .hero-grid {
         display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
+        grid-template-columns: 1.04fr 0.96fr;
         align-items: center;
-        gap: 36px;
-        padding-top: 12px;
+        gap: 40px;
+        padding-top: 10px;
       }
 
       .hero-copy {
         padding-top: 0;
-        padding-bottom: 42px;
+        padding-bottom: 48px;
       }
 
       .hero-title-top {
-        font-size: 56px;
+        font-size: 64px;
       }
 
       .hero-title-script {
-        font-size: 56px;
+        font-size: 64px;
       }
 
       .hero-sub {
-        margin: 16px 0 0;
-        max-width: 440px;
-        font-size: 15.5px;
+        margin: 18px 0 0;
+        max-width: 460px;
+        font-size: 16.5px;
       }
 
       .envelope-stage {
         width: 100%;
-        max-width: 410px;
-        margin: 8px 0 -64px auto;
+        max-width: 470px;
+        margin: 4px 0 -72px auto;
       }
 
       .hero-arch {
-        margin: 0 -32px;
-        height: 54px;
+        margin: 0 -36px;
+        height: 58px;
       }
 
       .hero-arch svg {
-        height: 54px;
+        height: 58px;
       }
 
+      /* Centered Studio Configurator: 2x2 Step 1 -> Big Live Certificate ON TOP -> 2-col Inputs BELOW */
       .main-wrap {
-        max-width: 1080px;
-        padding: 72px 24px 48px;
+        max-width: 860px;
+        padding: 84px 24px 52px;
       }
 
-      .order-layout {
+      .section-card {
+        padding: 26px 28px;
+        margin-bottom: 22px;
+      }
+
+      .step-title {
+        font-size: 27px;
+      }
+
+      .package-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .step2-preview-wrap {
+        order: 1;
+        margin-top: 0;
+        padding-top: 0;
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+        border-top: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .step2-preview-inner {
+        max-width: 650px;
+        margin: 0 auto;
+      }
+
+      .step2-inputs {
+        order: 2;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 440px;
-        gap: 24px;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
         align-items: start;
       }
 
-      .order-right {
-        position: sticky;
-        top: 24px;
-      }
-
-      .section-card, .preview-card-shell {
-        padding: 22px 22px;
-      }
-
-      .cert-card {
-        min-height: 252px;
-      }
-
-      .cert-content-layer {
-        padding: 24px 30px 18px;
-      }
-
-      .cert-brand {
-        font-size: 27px;
-      }
-
-      .cert-recipient {
-        font-size: 27px;
-      }
-
-      .cert-amount {
-        font-size: 25px;
+      .step2-cta-wrap {
+        order: 3;
+        max-width: 420px;
+        width: 100%;
+        margin: 24px auto 0;
       }
     }
   </style>
@@ -1268,163 +1312,169 @@
       </header>
 
       <main class="main-wrap">
-        <div class="order-layout">
-          <!-- LEFT COLUMN: STEPS 1 & 2 -->
-          <div class="order-left">
-            <!-- STEP 1: CHOOSE GIFT -->
-            <section class="section-card">
-              <div class="step-header">
-                <span class="step-badge">1</span>
-                <h2 class="step-title" id="step1Title">Выберите подарок</h2>
-              </div>
-
-              <div class="package-list" id="packageList"></div>
-
-              <div class="custom-nominal-box" id="customNominalBox">
-                <div class="preset-row" id="presetRow">
-                  <button type="button" class="preset-btn" data-val="50">50 €</button>
-                  <button type="button" class="preset-btn active" data-val="80">80 €</button>
-                  <button type="button" class="preset-btn" data-val="100">100 €</button>
-                  <button type="button" class="preset-btn" data-val="150">150 €</button>
-                </div>
-                <div class="field-group">
-                  <div class="field-label-row">
-                    <label class="field-label" for="customAmountInput" id="customAmountLabel">Или введите свою сумму (€)</label>
-                  </div>
-                  <input
-                    type="number"
-                    id="customAmountInput"
-                    class="text-input"
-                    min="40"
-                    max="2000"
-                    step="5"
-                    value="80"
-                    inputmode="numeric"
-                    placeholder="От 40 €"
-                  />
-                </div>
-              </div>
-            </section>
-
-            <!-- STEP 2: PERSONALIZATION & FORMAT -->
-            <section class="section-card">
-              <div class="step-header">
-                <span class="step-badge">2</span>
-                <h2 class="step-title" id="step2Title">Персонализация и формат</h2>
-              </div>
-
-              <!-- Format -->
-              <div class="field-group">
-                <div class="field-label-row">
-                  <span class="field-label" id="formatQuestionLabel">Как удобнее получить?</span>
-                </div>
-                <div class="format-grid">
-                  <button type="button" class="format-card selected" id="fmtDigital" data-format="digital">
-                    <div class="format-title" id="fmtDigitalTitle">Электронный</div>
-                    <div class="format-sub" id="fmtDigitalSub">Именной файл в мессенджер за 5 мин</div>
-                  </button>
-                  <button type="button" class="format-card" id="fmtEnvelope" data-format="envelope">
-                    <div class="format-title" id="fmtEnvelopeTitle">В конверте</div>
-                    <div class="format-sub" id="fmtEnvelopeSub">Забрать печатный в кабинете</div>
-                  </button>
-                </div>
-
-                <div class="envelope-options" id="envelopeOptions">
-                  <div class="pickup-note" id="pickupNoteText"></div>
-                  <div class="handwrite-toggle">
-                    <button type="button" class="hw-btn active" id="hwMasterBtn" data-hw="master">Подписать от руки мастером</button>
-                    <button type="button" class="hw-btn" id="hwBlankBtn" data-hw="blank">Оставить пустым — подпишу сам(а)</button>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Recipient -->
-              <div class="field-group" id="recipientFieldGroup">
-                <div class="field-label-row">
-                  <label class="field-label" for="recipientInput"><span id="recipientLabelText">Для кого сертификат?</span> <span class="req" id="recipientReqStar">*</span></label>
-                </div>
-                <input
-                  type="text"
-                  id="recipientInput"
-                  class="text-input"
-                  maxlength="42"
-                  placeholder="Имя получателя, например: Анна"
-                />
-              </div>
-
-              <!-- Wish -->
-              <div class="field-group" id="wishFieldGroup">
-                <div class="field-label-row">
-                  <label class="field-label" for="wishInput" id="wishLabelText">Короткое пожелание (необязательно)</label>
-                  <span class="char-counter" id="wishCounter">0 / 90</span>
-                </div>
-                <input
-                  type="text"
-                  id="wishInput"
-                  class="text-input"
-                  maxlength="90"
-                  placeholder="Например: С Новым годом! Тепла и отдыха"
-                />
-                <div class="wish-chips" id="wishChips"></div>
-              </div>
-            </section>
+        <!-- STEP 1: CHOOSE GIFT -->
+        <section class="section-card">
+          <div class="step-header">
+            <span class="step-badge">1</span>
+            <h2 class="step-title" id="step1Title">Выберите подарок</h2>
           </div>
 
-          <!-- RIGHT COLUMN (STICKY ON LAPTOP): LIVE PREVIEW + CTA -->
-          <div class="order-right">
-            <div class="preview-card-shell">
-              <div class="preview-top-row">
-                <span class="preview-label" id="previewLabelText">Предпросмотр сертификата</span>
-                <span class="preview-hint" id="previewHint">Водяной знак снимется после оплаты</span>
+          <div class="package-list" id="packageList"></div>
+
+          <div class="custom-nominal-box" id="customNominalBox">
+            <div class="preset-row" id="presetRow">
+              <button type="button" class="preset-btn" data-val="50">50 €</button>
+              <button type="button" class="preset-btn active" data-val="80">80 €</button>
+              <button type="button" class="preset-btn" data-val="100">100 €</button>
+              <button type="button" class="preset-btn" data-val="150">150 €</button>
+            </div>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label class="field-label" for="customAmountInput" id="customAmountLabel">Или введите свою сумму (€)</label>
               </div>
+              <input
+                type="number"
+                id="customAmountInput"
+                class="text-input"
+                min="40"
+                max="2000"
+                step="5"
+                value="80"
+                inputmode="numeric"
+                placeholder="От 40 €"
+              />
+            </div>
+          </div>
+        </section>
 
-              <div class="cert-card theme-dark" id="certPreviewCard">
-                <div class="cert-content-layer">
-                  <div class="cert-kicker" id="certKickerText">ПОДАРОЧНЫЙ СЕРТИФИКАТ</div>
-                  <div class="cert-brand">Atelier Body &amp; SPA</div>
+        <!-- STEP 2: LIVE CERTIFICATE + PERSONALIZATION & FORMAT -->
+        <section class="section-card">
+          <div class="step-header">
+            <span class="step-badge">2</span>
+            <h2 class="step-title" id="step2Title">Персонализация и формат</h2>
+          </div>
 
-                  <div class="cert-for-block">
-                    <div class="cert-for-label" id="certForLabelText">ДЛЯ КОГО</div>
-                    <div class="cert-recipient placeholder-state" id="prevRecipient">Имя получателя</div>
+          <div class="step2-body">
+            <!-- LIVE CERTIFICATE PREVIEW (On desktop moves to top above inputs; on mobile sits above pay button) -->
+            <div class="step2-preview-wrap">
+              <div class="step2-preview-inner">
+                <div class="preview-top-row">
+                  <span class="preview-label" id="previewLabelText">Предпросмотр сертификата</span>
+                  <span class="preview-hint" id="previewHint">Водяной знак снимется после оплаты</span>
+                </div>
+
+                <div class="cert-card theme-dark" id="certPreviewCard">
+                  <div class="cert-content-layer">
+                    <div class="cert-head-group">
+                      <div class="cert-kicker" id="certKickerText">ПОДАРОЧНЫЙ СЕРТИФИКАТ</div>
+                      <div class="cert-brand">Atelier Body &amp; SPA</div>
+                    </div>
+
+                    <div class="cert-mid-group">
+                      <div class="cert-for-block">
+                        <div class="cert-for-label" id="certForLabelText">ДЛЯ КОГО</div>
+                        <div class="cert-recipient placeholder-state" id="prevRecipient">Имя получателя</div>
+                      </div>
+
+                      <div class="cert-service-block">
+                        <div class="cert-service-name" id="prevService">SPA-ритуал «Перезагрузка»</div>
+                        <div class="cert-amount" id="prevAmount">120 €</div>
+                      </div>
+
+                      <div class="cert-wish" id="prevWish"></div>
+                    </div>
+
+                    <div class="cert-footer-line">
+                      <span id="certValidityLine">Действует 3 мес. · @atelier.body.spa</span> · <span class="cert-code-accent" id="prevCodeBadge">Код после оплаты</span>
+                    </div>
                   </div>
 
-                  <div class="cert-service-block">
-                    <div class="cert-service-name" id="prevService">SPA-ритуал «Перезагрузка»</div>
-                    <div class="cert-amount" id="prevAmount">120 €</div>
-                  </div>
-
-                  <div class="cert-wish" id="prevWish"></div>
-
-                  <div class="cert-footer-row">
-                    <span id="certValidityLine">Действует 3 мес. · @atelier.body.spa</span>
-                    <span class="cert-code-pill" id="prevCodeBadge">КОД ПОСЛЕ ОПЛАТЫ</span>
+                  <div class="cert-watermark" id="certWatermark" aria-hidden="true">
+                    <span id="wmLine1">ОБРАЗЕЦ · НЕ ОПЛАЧЕНО · ОБРАЗЕЦ</span>
+                    <span id="wmLine2">НЕ ОПЛАЧЕНО · ОБРАЗЕЦ · НЕ ОПЛАЧЕНО</span>
+                    <span id="wmLine3">ОБРАЗЕЦ · НЕ ОПЛАЧЕНО · ОБРАЗЕЦ</span>
                   </div>
                 </div>
 
-                <div class="cert-watermark" id="certWatermark" aria-hidden="true">
-                  <span id="wmLine1">ОБРАЗЕЦ · НЕ ОПЛАЧЕНО · ОБРАЗЕЦ</span>
-                  <span id="wmLine2">НЕ ОПЛАЧЕНО · ОБРАЗЕЦ · НЕ ОПЛАЧЕНО</span>
-                  <span id="wmLine3">ОБРАЗЕЦ · НЕ ОПЛАЧЕНО · ОБРАЗЕЦ</span>
+                <div class="theme-switcher" id="themeSwitcher">
+                  <button type="button" class="theme-pill active" id="themeDarkBtn" data-theme="dark">
+                    <span class="swatch swatch-dark"></span> <span id="themeDarkLabel">Тёмный</span>
+                  </button>
+                  <button type="button" class="theme-pill" id="themeLightBtn" data-theme="light">
+                    <span class="swatch swatch-light"></span> <span id="themeLightLabel">Светлый</span>
+                  </button>
                 </div>
-              </div>
-
-              <div class="theme-switcher" id="themeSwitcher">
-                <button type="button" class="theme-pill active" id="themeDarkBtn" data-theme="dark">
-                  <span class="swatch swatch-dark"></span> <span id="themeDarkLabel">Тёмный</span>
-                </button>
-                <button type="button" class="theme-pill" id="themeLightBtn" data-theme="light">
-                  <span class="swatch swatch-light"></span> <span id="themeLightLabel">Светлый</span>
-                </button>
               </div>
             </div>
 
-            <div class="error-banner" id="formError"></div>
+            <!-- INPUTS (2 columns on laptop right below the big certificate) -->
+            <div class="step2-inputs">
+              <div class="step2-inputs-col">
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <span class="field-label" id="formatQuestionLabel">Как удобнее получить?</span>
+                  </div>
+                  <div class="format-grid">
+                    <button type="button" class="format-card selected" id="fmtDigital" data-format="digital">
+                      <div class="format-title" id="fmtDigitalTitle">Электронный</div>
+                      <div class="format-sub" id="fmtDigitalSub">Именной файл в мессенджер за 5 мин</div>
+                    </button>
+                    <button type="button" class="format-card" id="fmtEnvelope" data-format="envelope">
+                      <div class="format-title" id="fmtEnvelopeTitle">В конверте</div>
+                      <div class="format-sub" id="fmtEnvelopeSub">Забрать печатный в кабинете</div>
+                    </button>
+                  </div>
 
-            <button type="button" class="btn-primary" id="submitOrderBtn">
-              Перейти к оплате · 120 €
-            </button>
+                  <div class="envelope-options" id="envelopeOptions">
+                    <div class="pickup-note" id="pickupNoteText"></div>
+                    <div class="handwrite-toggle">
+                      <button type="button" class="hw-btn active" id="hwMasterBtn" data-hw="master">Подписать от руки мастером</button>
+                      <button type="button" class="hw-btn" id="hwBlankBtn" data-hw="blank">Оставить пустым — подпишу сам(а)</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step2-inputs-col">
+                <div class="field-group" id="recipientFieldGroup">
+                  <div class="field-label-row">
+                    <label class="field-label" for="recipientInput"><span id="recipientLabelText">Для кого сертификат?</span> <span class="req" id="recipientReqStar">*</span></label>
+                  </div>
+                  <input
+                    type="text"
+                    id="recipientInput"
+                    class="text-input"
+                    maxlength="42"
+                    placeholder="Имя получателя, например: Анна"
+                  />
+                </div>
+
+                <div class="field-group" id="wishFieldGroup">
+                  <div class="field-label-row">
+                    <label class="field-label" for="wishInput" id="wishLabelText">Короткое пожелание (необязательно)</label>
+                    <span class="char-counter" id="wishCounter">0 / 90</span>
+                  </div>
+                  <input
+                    type="text"
+                    id="wishInput"
+                    class="text-input"
+                    maxlength="90"
+                    placeholder="Например: С Новым годом! Тепла и отдыха"
+                  />
+                  <div class="wish-chips" id="wishChips"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA BUTTON -->
+            <div class="step2-cta-wrap">
+              <div class="error-banner" id="formError"></div>
+              <button type="button" class="btn-primary" id="submitOrderBtn">
+                Перейти к оплате · 120 €
+              </button>
+            </div>
           </div>
-        </div>
+        </section>
 
         <footer class="site-footer">
           <span id="footerTrigger">Atelier Body &amp; SPA</span> · <span id="footerSubText">Именные подарочные сертификаты</span>
@@ -1525,7 +1575,7 @@
 
         <div class="ty-clip-hint">
           <div id="tyClipHintText">
-            Текст заказа скопирован — если в мессенджере он не вставился сам, просто вставьте его в чат и прикрепите скриншот чека.
+            Текст заказа скопирован в буфер — если в мессенджере он не вставился сам, просто вставьте сообщение в чат и прикрепите скриншот чека.
           </div>
           <button type="button" class="ty-copy-inline" id="tyCopyMsgBtn">Скопировать текст заказа</button>
         </div>
@@ -1553,6 +1603,8 @@
         holder: 'Anna Sokolova',
         alt: '+34 600 123 456',
         whatsappPhone: '380632772361',
+        // Подсказка: для автоматической подстановки текста в строку ввода Telegram
+        // нужен личный @username аккаунта (в публичных группах Telegram сам блокирует ?text=).
         telegramUsername: 'admnspa'
       }
     };
@@ -1596,7 +1648,7 @@
         certRecipientPlaceholder: 'Имя получателя',
         certBlankWish: 'Место для вашей тёплой подписи от руки',
         certValidity: 'Действует 3 мес.',
-        certCodeBadge: 'КОД ПОСЛЕ ОПЛАТЫ',
+        certCodeBadge: 'Код после оплаты',
         wm1: 'ОБРАЗЕЦ · НЕ ОПЛАЧЕНО · ОБРАЗЕЦ',
         wm2: 'НЕ ОПЛАЧЕНО · ОБРАЗЕЦ · НЕ ОПЛАЧЕНО',
         wm3: 'ОБРАЗЕЦ · НЕ ОПЛАЧЕНО · ОБРАЗЕЦ',
@@ -1704,7 +1756,7 @@
         certRecipientPlaceholder: 'Ім’я отримувача',
         certBlankWish: 'Місце для вашого теплого підпису від руки',
         certValidity: 'Діє 3 міс.',
-        certCodeBadge: 'КОД ПІСЛЯ ОПЛАТИ',
+        certCodeBadge: 'Код після оплати',
         wm1: 'ЗРАЗОК · НЕ ОПЛАЧЕНО · ЗРАЗОК',
         wm2: 'НЕ ОПЛАЧЕНО · ЗРАЗОК · НЕ ОПЛАЧЕНО',
         wm3: 'ЗРАЗОК · НЕ ОПЛАЧЕНО · ЗРАЗОК',
@@ -2191,7 +2243,6 @@
       document.getElementById('waSendBtn').href = `https://wa.me/${CONFIG.PAYMENT.whatsappPhone}?text=${encoded}`;
       document.getElementById('tgSendBtn').href = `https://t.me/${CONFIG.PAYMENT.telegramUsername}?text=${encoded}`;
 
-      // Prepare Thank-You summary box
       document.getElementById('tyOrderBox').innerHTML = `
         <div class="ty-order-head">
           <span>${T.tyOrderLabel} <span class="ty-order-code">${codeStr}</span></span>
@@ -2205,7 +2256,6 @@
     }
 
     function handleMessengerClick() {
-      // Copy prefilled message for Telegram group fallback, then transition page to Thank-You screen
       if (state.lastMessengerText) {
         copyToClipboard(state.lastMessengerText);
       }
@@ -2285,11 +2335,9 @@
         switchView('order');
       });
 
-      // Messenger clicks -> open chat + show Thank-You page
       document.getElementById('waSendBtn').addEventListener('click', handleMessengerClick);
       document.getElementById('tgSendBtn').addEventListener('click', handleMessengerClick);
 
-      // Thank-You buttons
       document.getElementById('tyCopyMsgBtn').addEventListener('click', async () => {
         const btn = document.getElementById('tyCopyMsgBtn');
         await copyToClipboard(state.lastMessengerText || '');
@@ -2311,7 +2359,6 @@
         switchView('order');
       });
 
-      // Secret 5-tap shortcut to /admin preserving current language
       let tapCount = 0;
       let tapTimer = null;
       document.getElementById('footerTrigger').addEventListener('click', () => {
