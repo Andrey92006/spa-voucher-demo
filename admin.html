@@ -140,40 +140,53 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 16px;
     }
 
     .brand-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 600;
-      line-height: 1.1;
+      line-height: 1.08;
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: rgba(246, 242, 235, 0.78);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
+    /* Equal-sized, single-line header buttons */
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
     .btn-ghost-light {
-      padding: 8px 12px;
+      height: 36px;
+      padding: 0 13px;
       border-radius: 10px;
-      border: 1px solid rgba(246, 242, 235, 0.28);
+      border: 1px solid rgba(246, 242, 235, 0.3);
       background: rgba(255, 255, 255, 0.08);
       color: #F6F2EB;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
+      line-height: 1;
       text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.16);
     }
 
     /* KPI Grid */
@@ -193,17 +206,17 @@
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(232, 207, 160, 0.24);
       border-radius: 14px;
-      padding: 12px 13px;
+      padding: 11px 13px;
     }
 
     .kpi-label {
       font-size: 11.5px;
       color: rgba(246, 242, 235, 0.8);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .kpi-value {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
       color: #FFFFFF;
       line-height: 1.15;
@@ -220,14 +233,18 @@
 
     .top-toolbar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 9px;
       margin-bottom: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .top-toolbar {
+        flex-direction: column;
+      }
     }
 
     .search-input {
       flex: 1;
-      min-width: 210px;
       padding: 11px 14px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
@@ -262,21 +279,36 @@
 
     .filter-bar {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       gap: 10px;
       margin-bottom: 14px;
     }
 
+    @media (min-width: 700px) {
+      .filter-bar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* Single crisp scrollable row for filter pills on mobile */
     .status-tabs {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .status-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .tab-btn {
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #FFFFFF;
@@ -284,6 +316,8 @@
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -303,6 +337,7 @@
       color: var(--muted);
       cursor: pointer;
       user-select: none;
+      align-self: flex-start;
     }
 
     .hide-cancelled-label input {
@@ -312,19 +347,19 @@
       cursor: pointer;
     }
 
-    /* ================= ORDER CARDS ================= */
+    /* ================= COMPACT ORDER CARDS ================= */
     .orders-list {
       padding: 0 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .order-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 14px 15px;
       box-shadow: 0 4px 16px rgba(28, 35, 31, 0.03);
       transition: opacity 0.2s ease;
     }
@@ -344,7 +379,7 @@
     .oc-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
       margin-bottom: 10px;
     }
@@ -363,7 +398,7 @@
     }
 
     .status-pill {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -392,35 +427,42 @@
     }
 
     .oc-amount {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       color: var(--burgundy);
       white-space: nowrap;
     }
 
-    .oc-grid {
+    .oc-compact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px 14px;
+      gap: 8px 12px;
       font-size: 13.5px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    @media (max-width: 560px) {
-      .oc-grid {
-        grid-template-columns: 1fr;
-      }
+    .oc-field.full {
+      grid-column: 1 / -1;
     }
 
     .oc-field span.lbl {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11.5px;
       display: block;
+      line-height: 1.25;
     }
 
     .oc-field strong {
       font-weight: 600;
       color: var(--ink);
+      line-height: 1.3;
+      display: block;
+    }
+
+    .oc-date-line {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 9px;
     }
 
     .oc-wish {
@@ -430,9 +472,9 @@
       color: var(--ink);
       background: #FAF7F2;
       border-left: 2.5px solid var(--gold);
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 0 8px 8px 0;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     /* Admin comment box */
@@ -440,8 +482,8 @@
       background: #F8F4ED;
       border: 1px dashed #D8CCB8;
       border-radius: var(--radius-sm);
-      padding: 9px 11px;
-      margin-bottom: 12px;
+      padding: 8px 11px;
+      margin-bottom: 11px;
     }
 
     .note-view-row {
@@ -452,7 +494,7 @@
     }
 
     .note-text {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink);
       line-height: 1.4;
       flex: 1;
@@ -511,13 +553,13 @@
     .oc-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
     }
 
     .act-btn {
-      padding: 8px 13px;
+      padding: 8px 12px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: #FFFFFF;
@@ -535,7 +577,7 @@
       color: #FFFFFF;
     }
 
-    .act-btn.download {
+    .act-btn.preview {
       background: var(--forest);
       border-color: var(--forest);
       color: #F6F2EB;
@@ -574,11 +616,11 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(20, 14, 16, 0.56);
+      background: rgba(20, 14, 16, 0.58);
       z-index: 50;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       overflow-y: auto;
     }
 
@@ -588,12 +630,12 @@
 
     .modal-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: var(--bg);
       border-radius: 22px;
-      padding: 22px 18px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
-      max-height: 92vh;
+      padding: 20px 18px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+      max-height: 94vh;
       overflow-y: auto;
     }
 
@@ -601,7 +643,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .modal-title {
@@ -613,14 +655,15 @@
     .modal-close {
       background: none;
       border: none;
-      font-size: 22px;
+      font-size: 24px;
       color: var(--muted);
       cursor: pointer;
       line-height: 1;
+      padding: 2px 6px;
     }
 
     .m-field {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .m-label {
@@ -631,9 +674,9 @@
       color: var(--ink);
     }
 
-    .m-input, .m-select {
+    .m-input, .m-select, .m-textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: #FFFFFF;
@@ -643,7 +686,14 @@
       outline: none;
     }
 
-    .m-input:focus, .m-select:focus {
+    .m-textarea {
+      resize: vertical;
+      min-height: 104px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .m-input:focus, .m-select:focus, .m-textarea:focus {
       border-color: var(--burgundy);
     }
 
@@ -654,7 +704,7 @@
     }
 
     .seg-btn {
-      padding: 10px 8px;
+      padding: 9px 8px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: #FFFFFF;
@@ -695,6 +745,83 @@
       border-color: var(--danger);
       color: var(--danger);
     }
+
+    /* ================= PREVIEW MODAL STYLES ================= */
+    .canvas-preview-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(22, 30, 25, 0.18);
+      margin-bottom: 12px;
+      background: #1C231F;
+    }
+
+    .canvas-preview-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .preview-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-share-main {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 11px;
+      background: var(--burgundy);
+      color: #F6F2EB;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-share-main:hover {
+      background: var(--burgundy-dark);
+    }
+
+    .btn-secondary-act {
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-secondary-act:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+
+    .toast-note {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .toast-note.visible {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -726,7 +853,7 @@
           <div class="brand-sub" id="modeSubtitle">Учёт сертификатов и выручки</div>
         </div>
         <div class="header-actions">
-          <a href="/" class="btn-ghost-light">Витрина ↗</a>
+          <a href="/" class="btn-ghost-light">Витрина</a>
           <button type="button" class="btn-ghost-light" id="refreshBtn">Обновить</button>
         </div>
       </div>
@@ -745,7 +872,7 @@
           <div class="kpi-value" id="kpiPending">0</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Погашено</div>
+          <div class="kpi-label">Использовано</div>
           <div class="kpi-value" id="kpiUsed">0</div>
         </div>
       </div>
@@ -767,7 +894,7 @@
           <button type="button" class="tab-btn active" data-filter="ALL">Все</button>
           <button type="button" class="tab-btn" data-filter="PENDING">Ожидают</button>
           <button type="button" class="tab-btn" data-filter="PAID">Оплачены</button>
-          <button type="button" class="tab-btn" data-filter="USED">Погашены</button>
+          <button type="button" class="tab-btn" data-filter="USED">Использованы</button>
           <button type="button" class="tab-btn" data-filter="CANCELLED">Аннулированы</button>
         </div>
 
@@ -779,6 +906,43 @@
     </div>
 
     <div class="orders-list" id="ordersList"></div>
+  </div>
+
+  <!-- ==================== MODAL: CERTIFICATE PREVIEW & SEND ==================== -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="previewModalTitle">Макет сертификата</h2>
+        <button type="button" class="modal-close" data-close-modal="previewModal">&times;</button>
+      </div>
+
+      <div class="canvas-preview-wrap">
+        <canvas id="previewCanvas" width="1200" height="750"></canvas>
+      </div>
+
+      <div class="m-field">
+        <div class="seg-2">
+          <button type="button" class="seg-btn active" id="pvThemeDark" data-pvtheme="dark">Тёмный (хвоя)</button>
+          <button type="button" class="seg-btn" id="pvThemeLight" data-pvtheme="light">Светлый (крем)</button>
+        </div>
+      </div>
+
+      <div class="m-field">
+        <label class="m-label" for="clientMsgBox">Готовый текст для клиента</label>
+        <textarea id="clientMsgBox" class="m-textarea"></textarea>
+      </div>
+
+      <div class="preview-actions-stack">
+        <button type="button" class="btn-share-main" id="shareClientBtn">Отправить клиенту (PNG + текст)</button>
+        <div class="seg-2">
+          <a href="#" target="_blank" rel="noopener" class="btn-secondary-act" id="tgClientShareBtn">Текст в Telegram</a>
+          <button type="button" class="btn-secondary-act" id="downloadPngBtn">Скачать PNG</button>
+        </div>
+        <button type="button" class="btn-secondary-act" id="copyClientTextBtn">Скопировать только текст</button>
+      </div>
+
+      <div class="toast-note" id="previewToast"></div>
+    </div>
   </div>
 
   <!-- ==================== MODAL: MANUAL CREATE ==================== -->
@@ -804,7 +968,13 @@
           <option value="SPA-ритуал «Перезагрузка»|120" selected>SPA-ритуал «Перезагрузка» — 120 €</option>
           <option value="Ритуал для двоих «Гармония»|190">Ритуал для двоих «Гармония» — 190 €</option>
           <option value="Свободный номинал|custom">Свободный номинал (указать сумму)</option>
+          <option value="__custom_service__|custom_service">Своё название услуги (ввести вручную)</option>
         </select>
+      </div>
+
+      <div class="m-field" id="mCustomServiceNameField" style="display:none;">
+        <label class="m-label" for="mCustomServiceName">Название услуги / комбо</label>
+        <input type="text" id="mCustomServiceName" class="m-input" placeholder="Например: Массаж спины + уход за лицом" />
       </div>
 
       <div class="m-field" id="mCustomAmountField" style="display:none;">
@@ -887,11 +1057,8 @@
     </div>
   </div>
 
-  <canvas id="exportCanvas" width="1200" height="750" style="display:none;"></canvas>
-
   <script>
     const CONFIG = {
-      // Должен совпадать с API_URL в index.html (если пусто — работает через localStorage)
       API_URL: '',
       ADMIN_PIN: '1234',
       STUDIO_NAME: 'Atelier Body & SPA',
@@ -909,6 +1076,8 @@
       hideCancelled: true,
       search: '',
       cancelTargetCode: null,
+      previewOrder: null,
+      previewTheme: 'dark',
       manual: {
         status: 'PENDING',
         format: 'digital',
@@ -937,11 +1106,9 @@
       } catch (e) {}
     }
 
-    // Проверка ПИН-кода
     function unlockAdmin(pinVal) {
       if (String(pinVal).trim() !== CONFIG.ADMIN_PIN) {
-        const err = document.getElementById('pinError');
-        err.style.display = 'block';
+        document.getElementById('pinError').style.display = 'block';
         return;
       }
       adminState.pin = String(pinVal).trim();
@@ -954,7 +1121,6 @@
       loadOrders();
     }
 
-    // Загрузка заказов
     async function loadOrders() {
       if (CONFIG.API_URL) {
         try {
@@ -976,11 +1142,10 @@
       renderDashboard();
     }
 
-    // Пересчёт KPI и рендер списка
     function renderDashboard() {
       const orders = adminState.orders;
 
-      // Выручка считается ТОЛЬКО по PAID и USED (PENDING и CANCELLED исключены!)
+      // Выручка только по PAID и USED (PENDING и CANCELLED исключены)
       const revenue = orders
         .filter(o => o.status === 'PAID' || o.status === 'USED')
         .reduce((sum, o) => sum + (Number(o.amount) || 0), 0);
@@ -994,7 +1159,6 @@
       document.getElementById('kpiPending').textContent = String(pendingCount);
       document.getElementById('kpiUsed').textContent = String(usedCount);
 
-      // Фильтрация
       const q = adminState.search.toLowerCase().trim();
       const filtered = orders.filter(o => {
         if (adminState.hideCancelled && o.status === 'CANCELLED' && adminState.filterStatus !== 'CANCELLED') {
@@ -1026,7 +1190,7 @@
       const statusLabels = {
         PENDING: 'Ожидает оплаты',
         PAID: 'Оплачен',
-        USED: 'Погашен',
+        USED: 'Использован',
         CANCELLED: 'Аннулирован'
       };
 
@@ -1035,13 +1199,13 @@
         card.className = 'order-card' + (order.status === 'CANCELLED' ? ' is-cancelled' : '');
 
         const formatDetail = order.format === 'envelope'
-          ? (order.handwriteMode === 'blank' ? 'В конверте · пустой бланк' : 'В конверте · подписать мастером')
+          ? (order.handwriteMode === 'blank' ? 'Конверт · пустой бланк' : 'Конверт · подпись мастера')
           : `Электронный · ${order.theme === 'light' ? 'светлый' : 'тёмный'}`;
 
         const dateLine = order.status === 'CANCELLED' && order.cancelledAt
           ? `Создан: ${order.createdAt} · Аннулирован: ${order.cancelledAt}`
           : order.status === 'USED' && order.usedAt
-          ? `Оплачен: ${order.paidAt || order.createdAt} · Погашен: ${order.usedAt}`
+          ? `Оплачен: ${order.paidAt || order.createdAt} · Использован: ${order.usedAt}`
           : order.paidAt
           ? `Создан: ${order.createdAt} · Оплачен: ${order.paidAt}`
           : `Создан: ${order.createdAt}`;
@@ -1057,24 +1221,22 @@
             <div class="oc-amount">${order.amount} ${order.currency || CONFIG.CURRENCY}</div>
           </div>
 
-          <div class="oc-grid">
+          <div class="oc-compact-grid">
             <div class="oc-field">
               <span class="lbl">Для кого</span>
               <strong>${order.recipientName || '—'}</strong>
             </div>
             <div class="oc-field">
-              <span class="lbl">Услуга / номинал</span>
-              <strong>${order.packageName}</strong>
-            </div>
-            <div class="oc-field">
               <span class="lbl">Формат</span>
               <strong>${formatDetail}</strong>
             </div>
-            <div class="oc-field">
-              <span class="lbl">Дата</span>
-              <span style="font-size:12.5px; color:var(--muted);">${dateLine}</span>
+            <div class="oc-field full">
+              <span class="lbl">Услуга / номинал</span>
+              <strong>${order.packageName}</strong>
             </div>
           </div>
+
+          <div class="oc-date-line">${dateLine}</div>
 
           ${order.giftNote ? `<div class="oc-wish">«${order.giftNote}»</div>` : ''}
 
@@ -1095,8 +1257,8 @@
 
           <div class="oc-actions">
             ${order.status === 'PENDING' ? `<button type="button" class="act-btn confirm" data-action="PAID" data-code="${order.code}">Подтвердить оплату</button>` : ''}
-            ${(order.status === 'PAID' || order.status === 'USED') ? `<button type="button" class="act-btn download" data-download="${order.code}">Скачать PNG</button>` : ''}
-            ${order.status === 'PAID' ? `<button type="button" class="act-btn redeem" data-action="USED" data-code="${order.code}">Погасить</button>` : ''}
+            ${(order.status === 'PAID' || order.status === 'USED') ? `<button type="button" class="act-btn preview" data-open-preview="${order.code}">Посмотреть макет</button>` : ''}
+            ${order.status === 'PAID' ? `<button type="button" class="act-btn redeem" data-action="USED" data-code="${order.code}">Использован ✓</button>` : ''}
             ${order.status !== 'CANCELLED' ? `<button type="button" class="act-btn cancel" data-open-cancel="${order.code}">Аннулировать</button>` : ''}
           </div>
         `;
@@ -1108,7 +1270,6 @@
     }
 
     function bindCardEvents() {
-      // Изменение статуса (PAID / USED)
       document.querySelectorAll('[data-action]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const code = btn.dataset.code;
@@ -1117,7 +1278,14 @@
         });
       });
 
-      // Открыть модалку аннулирования
+      document.querySelectorAll('[data-open-preview]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const code = btn.dataset.openPreview;
+          const order = adminState.orders.find(o => String(o.code) === String(code));
+          if (order) openPreviewModal(order);
+        });
+      });
+
       document.querySelectorAll('[data-open-cancel]').forEach(btn => {
         btn.addEventListener('click', () => {
           const code = btn.dataset.openCancel;
@@ -1128,7 +1296,6 @@
         });
       });
 
-      // Редактирование комментария
       document.querySelectorAll('[data-edit-note]').forEach(btn => {
         btn.addEventListener('click', () => {
           const code = btn.dataset.editNote;
@@ -1140,21 +1307,11 @@
         });
       });
 
-      // Сохранение комментария
       document.querySelectorAll('[data-save-note]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const code = btn.dataset.saveNote;
           const val = document.getElementById(`noteInput-${code}`).value.trim();
           await saveOrderNote(code, val);
-        });
-      });
-
-      // Скачать готовый PNG сертификата без водяного знака
-      document.querySelectorAll('[data-download]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const code = btn.dataset.download;
-          const order = adminState.orders.find(o => String(o.code) === String(code));
-          if (order) generateAndDownloadCertificatePNG(order);
         });
       });
     }
@@ -1227,96 +1384,233 @@
       renderDashboard();
     }
 
-    // Генерация чистого сертификата PNG (1200x750) без водяного знака
-    function generateAndDownloadCertificatePNG(order) {
-      const canvas = document.getElementById('exportCanvas');
+    // =========================================================================
+    // ПРЕДПРОСМОТР МАКЕТА, ОТПРАВКА В TELEGRAM И ЭКСПОРТ PNG (1200x750)
+    // =========================================================================
+    function buildClientMessage(order) {
+      const currency = order.currency || CONFIG.CURRENCY;
+      const lines = [
+        `Здравствуйте! Ваш подарочный сертификат ${CONFIG.STUDIO_NAME} готов ✨`,
+        ``,
+        `Код сертификата: #${order.code}`,
+        `Для кого: ${order.recipientName || 'Дорогого гостя'}`,
+        `Услуга: ${order.packageName} (${order.amount} ${currency})`,
+        `Срок действия: 3 месяца`
+      ];
+      if (order.giftNote) {
+        lines.push(`Пожелание: «${order.giftNote}»`);
+      }
+      lines.push(``);
+      lines.push(`Для записи просто напишите нам и назовите код #${order.code}. Ждём вас!`);
+      return lines.join('\n');
+    }
+
+    function showPreviewToast(msg) {
+      const el = document.getElementById('previewToast');
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('visible'), 3200);
+    }
+
+    function updateTelegramShareHref() {
+      const text = document.getElementById('clientMsgBox').value;
+      const encoded = encodeURIComponent(text);
+      document.getElementById('tgClientShareBtn').href = `https://t.me/share/url?url=&text=${encoded}`;
+    }
+
+    function drawPineCorner(ctx, x, y, flipX, strokeColor) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (flipX) ctx.scale(-1, 1);
+
+      ctx.strokeStyle = strokeColor;
+      ctx.fillStyle = strokeColor;
+      ctx.lineCap = 'round';
+
+      // Main diagonal pine stem
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(64, 52, 138, 86);
+      ctx.stroke();
+
+      // Needles along main stem
+      ctx.lineWidth = 1.6;
+      const mainPairs = [
+        [24, 18, 2, 46, 54, 4],
+        [44, 33, 18, 66, 80, 16],
+        [66, 48, 40, 82, 104, 30],
+        [90, 62, 66, 95, 128, 48],
+        [114, 75, 96, 106, 148, 66]
+      ];
+      mainPairs.forEach(([sx, sy, lx, ly, rx, ry]) => {
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(lx, ly);
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(rx, ry);
+        ctx.stroke();
+      });
+
+      // Secondary lower vertical pine stem
+      ctx.globalAlpha *= 0.82;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(4, 16);
+      ctx.quadraticCurveTo(28, 72, 44, 148);
+      ctx.stroke();
+
+      ctx.lineWidth = 1.4;
+      const subPairs = [
+        [14, 46, -6, 68, 42, 54],
+        [24, 74, 2, 98, 52, 84],
+        [32, 102, 10, 126, 60, 114],
+        [38, 128, 22, 152, 62, 140]
+      ];
+      subPairs.forEach(([sx, sy, lx, ly, rx, ry]) => {
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(lx, ly);
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(rx, ry);
+        ctx.stroke();
+      });
+
+      // Tiny 4-point star accent
+      ctx.beginPath();
+      ctx.moveTo(164, 24);
+      ctx.lineTo(168, 34);
+      ctx.lineTo(178, 38);
+      ctx.lineTo(168, 42);
+      ctx.lineTo(164, 52);
+      ctx.lineTo(160, 42);
+      ctx.lineTo(150, 38);
+      ctx.lineTo(160, 34);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle dots
+      ctx.beginPath();
+      ctx.arc(124, 22, 2.6, 0, Math.PI * 2);
+      ctx.arc(76, 128, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    async function renderCertificateCanvas(order, themeOverride) {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+
+      const canvas = document.getElementById('previewCanvas');
       const ctx = canvas.getContext('2d');
       const W = 1200;
       const H = 750;
-      const isLight = order.theme === 'light' && order.format !== 'envelope';
+      const isLight = (themeOverride || order.theme) === 'light';
 
       ctx.clearRect(0, 0, W, H);
 
-      // Фон карточки
+      // Luxury background gradient
       const grad = ctx.createLinearGradient(0, 0, W, H);
       if (isLight) {
-        grad.addColorStop(0, '#FCF9F3');
-        grad.addColorStop(1, '#F2E9DA');
+        grad.addColorStop(0, '#FDFBF7');
+        grad.addColorStop(1, '#F3EBDC');
       } else {
         grad.addColorStop(0, '#24382E');
-        grad.addColorStop(1, '#182720');
+        grad.addColorStop(0.6, '#192921');
+        grad.addColorStop(1, '#14211A');
       }
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // Внутренняя золотая рамка
-      ctx.strokeStyle = isLight ? '#B68D54' : 'rgba(232, 207, 160, 0.65)';
+      // Soft warm glow at top center
+      const glow = ctx.createRadialGradient(W / 2, 0, 20, W / 2, 120, 580);
+      glow.addColorStop(0, isLight ? 'rgba(182, 141, 84, 0.14)' : 'rgba(232, 207, 160, 0.16)');
+      glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Pine corner ornaments matching the envelope card
+      ctx.save();
+      ctx.globalAlpha = isLight ? 0.55 : 0.72;
+      drawPineCorner(ctx, 56, 56, false, isLight ? '#B68D54' : '#E2C38B');
+      drawPineCorner(ctx, W - 56, 56, true, isLight ? '#B68D54' : '#E2C38B');
+      ctx.restore();
+
+      // Refined double gold frame
+      ctx.strokeStyle = isLight ? '#B68D54' : 'rgba(226, 195, 139, 0.72)';
       ctx.lineWidth = 2.5;
       ctx.strokeRect(42, 42, W - 84, H - 84);
 
-      ctx.strokeStyle = isLight ? 'rgba(182, 141, 84, 0.35)' : 'rgba(232, 207, 160, 0.25)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = isLight ? 'rgba(182, 141, 84, 0.34)' : 'rgba(226, 195, 139, 0.25)';
+      ctx.lineWidth = 1.2;
       ctx.strokeRect(54, 54, W - 108, H - 108);
 
       const primaryText = isLight ? '#1C231F' : '#F6F2EB';
       const goldText = isLight ? '#9E763E' : '#E8CFA0';
-      const accentText = isLight ? '#6B1420' : '#E8CFA0';
+      const amountColor = isLight ? '#6B1420' : '#E8CFA0';
+      const mutedText = isLight ? '#656D68' : 'rgba(246, 242, 235, 0.72)';
+      const lineColor = isLight ? 'rgba(182, 141, 84, 0.45)' : 'rgba(226, 195, 139, 0.38)';
 
       ctx.textAlign = 'center';
 
-      // Верхний заголовок
+      // Kicker
       ctx.fillStyle = goldText;
-      ctx.font = '700 18px Manrope, sans-serif';
-      ctx.fillText('П О Д А Р О Ч Н Ы Й   С Е Р Т И Ф И К А Т', W / 2, 126);
+      ctx.font = '700 17px Manrope, sans-serif';
+      ctx.fillText('П О Д А Р О Ч Н Ы Й   С Е Р Т И Ф И К А Т', W / 2, 124);
 
-      // Название студии
+      // Studio Name
       ctx.fillStyle = primaryText;
-      ctx.font = '600 58px "Cormorant Garamond", Georgia, serif';
+      ctx.font = '600 62px "Cormorant Garamond", Georgia, serif';
       ctx.fillText(CONFIG.STUDIO_NAME, W / 2, 194);
 
-      // Для кого
-      ctx.fillStyle = isLight ? '#6E7570' : 'rgba(246, 242, 235, 0.68)';
-      ctx.font = '600 16px Manrope, sans-serif';
-      ctx.fillText('Д Л Я   К О Г О', W / 2, 266);
+      // For whom
+      ctx.fillStyle = mutedText;
+      ctx.font = '600 15px Manrope, sans-serif';
+      ctx.fillText('Д Л Я   К О Г О', W / 2, 260);
 
       ctx.fillStyle = primaryText;
-      ctx.font = 'italic 600 52px "Cormorant Garamond", Georgia, serif';
-      const recDisplay = order.handwriteMode === 'blank' ? '________________________' : (order.recipientName || 'Дорогого гостя');
+      ctx.font = 'italic 600 60px "Cormorant Garamond", Georgia, serif';
+      const recDisplay = order.handwriteMode === 'blank' ? '______________________' : (order.recipientName || 'Дорогого гостя');
       ctx.fillText(recDisplay, W / 2, 324);
 
-      // Плашка услуги и суммы
-      ctx.fillStyle = isLight ? 'rgba(182, 141, 84, 0.09)' : 'rgba(255, 255, 255, 0.05)';
-      ctx.strokeStyle = isLight ? 'rgba(182, 141, 84, 0.45)' : 'rgba(232, 207, 160, 0.35)';
+      // Hairline editorial dividers around service + amount (no boxy rectangle)
+      ctx.strokeStyle = lineColor;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.roundRect(270, 366, 660, 126, 18);
-      ctx.fill();
+      ctx.moveTo(270, 366);
+      ctx.lineTo(W - 270, 366);
+      ctx.moveTo(270, 492);
+      ctx.lineTo(W - 270, 492);
       ctx.stroke();
 
       ctx.fillStyle = primaryText;
       ctx.font = '600 28px Manrope, sans-serif';
-      ctx.fillText(order.packageName, W / 2, 418);
+      ctx.fillText(order.packageName, W / 2, 416);
 
-      ctx.fillStyle = accentText;
-      ctx.font = '700 38px Manrope, sans-serif';
-      ctx.fillText(`${order.amount} ${order.currency || CONFIG.CURRENCY}`, W / 2, 468);
+      ctx.fillStyle = amountColor;
+      ctx.font = '700 48px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(`${order.amount} ${order.currency || CONFIG.CURRENCY}`, W / 2, 470);
 
-      // Пожелание
+      // Wish line
       if (order.giftNote) {
         ctx.fillStyle = primaryText;
-        ctx.font = 'italic 500 32px "Cormorant Garamond", Georgia, serif';
+        ctx.font = 'italic 500 34px "Cormorant Garamond", Georgia, serif';
         ctx.fillText(`«${order.giftNote}»`, W / 2, 558);
       }
 
-      // Нижний колонтитул с реальным кодом
-      ctx.strokeStyle = isLight ? 'rgba(182, 141, 84, 0.3)' : 'rgba(232, 207, 160, 0.25)';
+      // Footer bar with real order code
+      ctx.strokeStyle = isLight ? 'rgba(182, 141, 84, 0.3)' : 'rgba(226, 195, 139, 0.24)';
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(96, 624);
-      ctx.lineTo(W - 96, 624);
+      ctx.moveTo(96, 622);
+      ctx.lineTo(W - 96, 622);
       ctx.stroke();
 
       ctx.textAlign = 'left';
-      ctx.fillStyle = isLight ? '#5E6661' : 'rgba(246, 242, 235, 0.78)';
+      ctx.fillStyle = mutedText;
       ctx.font = '500 20px Manrope, sans-serif';
       ctx.fillText(`Действует 3 месяца · ${CONFIG.INSTAGRAM}`, 96, 666);
 
@@ -1324,15 +1618,67 @@
       ctx.fillStyle = goldText;
       ctx.font = '700 22px Manrope, sans-serif';
       ctx.fillText(`КОД СЕРТИФИКАТА: #${order.code}`, W - 96, 666);
+    }
 
-      // Скачивание
+    async function openPreviewModal(order) {
+      adminState.previewOrder = order;
+      adminState.previewTheme = order.theme === 'light' ? 'light' : 'dark';
+
+      document.getElementById('previewModalTitle').textContent = `Сертификат #${order.code}`;
+      document.getElementById('pvThemeDark').classList.toggle('active', adminState.previewTheme === 'dark');
+      document.getElementById('pvThemeLight').classList.toggle('active', adminState.previewTheme === 'light');
+      document.getElementById('previewToast').classList.remove('visible');
+
+      document.getElementById('clientMsgBox').value = buildClientMessage(order);
+      updateTelegramShareHref();
+
+      document.getElementById('previewModal').classList.add('open');
+      await renderCertificateCanvas(order, adminState.previewTheme);
+    }
+
+    function triggerDownloadPng() {
+      const order = adminState.previewOrder;
+      if (!order) return;
+      const canvas = document.getElementById('previewCanvas');
       const link = document.createElement('a');
       link.download = `Atelier-SPA-${order.code}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
     }
 
-    // Инициализация событий
+    async function shareCertificateWithClient() {
+      const order = adminState.previewOrder;
+      if (!order) return;
+      const text = document.getElementById('clientMsgBox').value;
+      const canvas = document.getElementById('previewCanvas');
+
+      try {
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const file = new File([blob], `Atelier-SPA-${order.code}.png`, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: `Сертификат ${CONFIG.STUDIO_NAME} #${order.code}`,
+            text: text
+          });
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+
+      // Fallback for desktop browsers: copy text + download PNG
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {}
+      triggerDownloadPng();
+      showPreviewToast('PNG скачан, а текст скопирован — просто вставьте в чат клиенту');
+    }
+
+    // =========================================================================
+    // ИНИЦИАЛИЗАЦИЯ
+    // =========================================================================
     function initAdmin() {
       const savedPin = sessionStorage.getItem(PIN_SESSION_KEY);
       if (savedPin === CONFIG.ADMIN_PIN) {
@@ -1368,7 +1714,35 @@
         renderDashboard();
       });
 
-      // Модалка ручного создания
+      // Preview Modal controls
+      document.querySelectorAll('[data-pvtheme]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          adminState.previewTheme = btn.dataset.pvtheme;
+          document.getElementById('pvThemeDark').classList.toggle('active', adminState.previewTheme === 'dark');
+          document.getElementById('pvThemeLight').classList.toggle('active', adminState.previewTheme === 'light');
+          if (adminState.previewOrder) {
+            await renderCertificateCanvas(adminState.previewOrder, adminState.previewTheme);
+          }
+        });
+      });
+
+      document.getElementById('clientMsgBox').addEventListener('input', updateTelegramShareHref);
+      document.getElementById('shareClientBtn').addEventListener('click', shareCertificateWithClient);
+      document.getElementById('downloadPngBtn').addEventListener('click', () => {
+        triggerDownloadPng();
+        showPreviewToast('Файл PNG сохранён');
+      });
+      document.getElementById('copyClientTextBtn').addEventListener('click', async () => {
+        const text = document.getElementById('clientMsgBox').value;
+        try {
+          await navigator.clipboard.writeText(text);
+          showPreviewToast('Текст скопирован ✓');
+        } catch (e) {
+          showPreviewToast('Выделите и скопируйте текст вручную');
+        }
+      });
+
+      // Manual create modal
       document.getElementById('openManualBtn').addEventListener('click', () => {
         adminState.manual.status = 'PENDING';
         adminState.manual.format = 'digital';
@@ -1380,6 +1754,10 @@
         document.getElementById('mFmtEnvelope').classList.remove('active');
         document.getElementById('mThemeField').style.display = 'block';
         document.getElementById('mHwField').style.display = 'none';
+        document.getElementById('mPackageSelect').value = 'SPA-ритуал «Перезагрузка»|120';
+        document.getElementById('mCustomServiceNameField').style.display = 'none';
+        document.getElementById('mCustomAmountField').style.display = 'none';
+        document.getElementById('mCustomServiceName').value = '';
         document.getElementById('mRecipient').value = '';
         document.getElementById('mWish').value = '';
         document.getElementById('mNote').value = '';
@@ -1395,8 +1773,11 @@
       });
 
       document.getElementById('mPackageSelect').addEventListener('change', e => {
-        const isCustom = e.target.value.endsWith('|custom');
-        document.getElementById('mCustomAmountField').style.display = isCustom ? 'block' : 'none';
+        const val = e.target.value;
+        const isCustomNominal = val.endsWith('|custom');
+        const isCustomService = val.endsWith('|custom_service');
+        document.getElementById('mCustomServiceNameField').style.display = isCustomService ? 'block' : 'none';
+        document.getElementById('mCustomAmountField').style.display = (isCustomNominal || isCustomService) ? 'block' : 'none';
       });
 
       document.querySelectorAll('[data-mfmt]').forEach(btn => {
@@ -1428,10 +1809,17 @@
 
       document.getElementById('mCreateSubmitBtn').addEventListener('click', async () => {
         const sel = document.getElementById('mPackageSelect').value.split('|');
-        const pkgName = sel[0];
-        const amount = sel[1] === 'custom'
-          ? (Number(document.getElementById('mCustomAmount').value) || 50)
-          : Number(sel[1]);
+        let pkgName = sel[0];
+        let amount = 0;
+
+        if (sel[1] === 'custom_service') {
+          pkgName = document.getElementById('mCustomServiceName').value.trim() || 'Индивидуальный SPA-комплекс';
+          amount = Number(document.getElementById('mCustomAmount').value) || 100;
+        } else if (sel[1] === 'custom') {
+          amount = Number(document.getElementById('mCustomAmount').value) || 100;
+        } else {
+          amount = Number(sel[1]);
+        }
 
         const isBlank = adminState.manual.format === 'envelope' && adminState.manual.handwriteMode === 'blank';
         const rawRec = document.getElementById('mRecipient').value.trim().replace(/^для\s+/i, '').trim();
@@ -1494,7 +1882,7 @@
         renderDashboard();
       });
 
-      // Модалка аннулирования
+      // Cancel modal
       document.querySelectorAll('.reason-chip').forEach(chip => {
         chip.addEventListener('click', () => {
           document.getElementById('cancelReasonInput').value = chip.dataset.reason;
@@ -1510,10 +1898,16 @@
         }
       });
 
-      // Закрытие модалок
+      // Close modals on X or backdrop tap
       document.querySelectorAll('[data-close-modal]').forEach(btn => {
         btn.addEventListener('click', () => {
           document.getElementById(btn.dataset.closeModal).classList.remove('open');
+        });
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', e => {
+          if (e.target === bd) bd.classList.remove('open');
         });
       });
     }
